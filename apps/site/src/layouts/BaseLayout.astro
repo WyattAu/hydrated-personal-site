@@ -1,5 +1,6 @@
 ---
 import { SEO } from 'astro-seo';
+import Nav from '../components/astro/Nav.astro';
 import ThemeCrosshair from '../components/solid/fx/ThemeCrosshair';
 import { BUILD_ID, BUILD_TIME } from '../lib/build-id';
 // Global style pipeline lives HERE, not in pages: every BaseLayout page
@@ -232,6 +233,7 @@ const webPageSchema = {
   </script>
   </head>
   <body>
+    <Nav />
     <!-- Site-wide theme-aware mouse layer (pointer-fine + reduced-motion guarded inside the component). -->
     <ThemeCrosshair client:load />
     <a href="#main-content" class="skip-link">Skip to content</a>

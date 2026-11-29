@@ -1,9 +1,9 @@
 ---
 import Footer from '../components/astro/Footer.astro';
-import Nav from '../components/astro/Nav.astro';
 import DynamicRepos from '../components/solid/DynamicRepos';
 import ThemeToggle from '../components/solid/ThemeToggle';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoHero from '../components/astro/PhotoHero.astro';
 import '../styles/base.css';
 import '../styles/animations.css';
 
@@ -30,16 +30,14 @@ const allTechnologies = [...new Set(allProjects.flatMap((p) => p.data.technologi
       a: 'Yes, public repos on GitHub (WyattAu) and Forgejo (forgejo.wyattau.com), including this site.',
     },
   ]}>
-  <Nav />
 
-    <main id="main-content" class="pt-32">
-    <section class="py-16 px-6 md:px-12 lg:px-24">
-      <p class="label mb-6">Projects</p>
-      <h1 class="text-3xl md:text-5xl font-bold mb-4">Projects</h1>
-      <p class="text-lg" style="color: var(--text-secondary); max-width: 640px;">
-        Open-source projects, tools, and experiments. Filter by language or sort by criteria.
-      </p>
-    </section>
+    <main id="main-content">
+    <PhotoHero
+      src="/images/hero-fog-drive.webp"
+      label="Projects"
+      title="Projects"
+      description="Open-source projects, tools, and experiments. Filter by language or sort by criteria."
+    />
 
     <!-- Filters -->
     <section class="px-6 md:px-12 lg:px-24 pb-8">

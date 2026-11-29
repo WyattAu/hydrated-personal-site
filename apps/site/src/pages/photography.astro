@@ -1,6 +1,7 @@
 ---
 import Footer from '../components/astro/Footer.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoHero from '../components/astro/PhotoHero.astro';
 
 interface Shot {
   src: string;
@@ -62,38 +63,12 @@ const places: Shot[] = [
   description="Documentary photography: city nights, fog, the highlands, and work close-ups. All photographs are my own; no stock, no generated imagery in these slots."
 >
   <main id="main-content">
-    <!-- Hero: headline set over the harbour -->
-    <section
-      class="relative w-full overflow-clip"
-      style="aspect-ratio: 16 / 7; min-height: 460px;"
-    >
-      <img
-        src="/images/photo-hk-night.webp"
-        alt=""
-        class="absolute inset-0 w-full h-full object-cover"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div
-        class="absolute inset-0"
-        style="background: linear-gradient(to top, var(--bg-primary) 0%, transparent 55%);"
-        aria-hidden="true"
-      >
-      </div>
-      <div class="absolute bottom-0 left-0 right-0 px-6 md:px-12 lg:px-24 pb-10">
-        <p class="label mb-4">Photography</p>
-        <h1
-          class="text-4xl md:text-6xl font-bold mb-3"
-          style="font-family: var(--font-display, 'Fraunces', Georgia, serif); letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0;"
-        >
-          Photography
-        </h1>
-        <p class="text-base md:text-lg max-w-xl" style="color: var(--text-secondary);">
-          Documentary shots from commutes, repairs, and walks. Every
-          photograph is my own: no stock, no generated imagery.
-        </p>
-      </div>
-    </section>
+    <PhotoHero
+      src="/images/photo-hk-night.webp"
+      label="Photography"
+      title="Photography"
+      description="Documentary shots from commutes, repairs, and walks. Every photograph is my own: no stock, no generated imagery."
+    />
 
     <!-- City nights -->
     <section class="py-12 px-6 md:px-12 lg:px-24 border-t" style="border-color: var(--border);">

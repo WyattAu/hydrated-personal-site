@@ -1,9 +1,9 @@
 ---
 import Footer from '../components/astro/Footer.astro';
-import Nav from '../components/astro/Nav.astro';
 import ThemeToggle from '../components/solid/ThemeToggle';
 import WasmEmbed from '../components/wasm/WasmEmbed.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoHero from '../components/astro/PhotoHero.astro';
 import '../styles/base.css';
 import '../styles/animations.css';
 
@@ -162,16 +162,15 @@ const education = [
       a: 'The WASM widgets compiled from Rust, Monte Carlo simulation, volatility surfaces, Fourier analysis, cellular automata, and more, all running client-side.',
     },
   ]}>
-  <Nav />
 
-    <main id="main-content" class="pt-32">
-    <!-- Header -->
-    <section class="py-16 px-6 md:px-12 lg:px-24">
-      <p class="label mb-6">Dossier</p>
-      <h1 class="text-3xl md:text-5xl font-bold mb-4">Dossier</h1>
-      <p class="text-lg" style="color: var(--text-secondary); max-width: 640px;">
-        A detailed overview of technical expertise, professional timeline, and educational background.
-      </p>
+    <main id="main-content">
+    <PhotoHero
+      src="/images/photo-hk-storm.webp"
+      label="Dossier"
+      title="Dossier"
+      description="A detailed overview of technical expertise, professional timeline, and educational background."
+    />
+    <section class="pt-10">
       <div class="mt-10 -mx-6 md:-mx-12 lg:-mx-24">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
           <figure class="md:col-span-5">
@@ -195,8 +194,8 @@ const education = [
             </figure>
             <figure>
               <img
-                src="/images/photo-hk-storm.webp"
-                alt="Storm clouds over the Hong Kong skyline"
+                src="/images/photo-tram-band.webp"
+                alt="Tram rails and a tower over wet pavement at night, Hong Kong"
                 loading="lazy"
                 class="w-full border"
                 style="border-color: var(--border); aspect-ratio: 16 / 6; object-fit: cover;"

@@ -1,6 +1,5 @@
 ---
 import Footer from '../components/astro/Footer.astro';
-import Nav from '../components/astro/Nav.astro';
 import AppErrorBoundary from '../components/solid/ErrorBoundary';
 import ThemeToggle from '../components/solid/ThemeToggle';
 import SeoAnalyzer from '../components/solid/ml/SeoAnalyzer';
@@ -8,6 +7,7 @@ import SeoAuditReport from '../components/solid/seo/SeoAuditReport';
 import SeoPageList from '../components/solid/seo/SeoPageList';
 import SeoRecommendations from '../components/solid/seo/SeoRecommendations';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoHero from '../components/astro/PhotoHero.astro';
 import '../styles/base.css';
 ---
 
@@ -16,14 +16,16 @@ import '../styles/base.css';
   title="SEO Audit, Wyatt Au"
   description="Comprehensive SEO audit, site health analysis, domain authority metrics, performance scoring, and actionable recommendations powered by crawlkit crawler."
 >
-  <Nav />
 
-  <main id="main-content" class="pt-32">
-    <section class="px-6 md:px-12 lg:px-24 pb-6">
-      <p class="label mb-2">SEO & Performance</p>
-      <h1 class="text-2xl md:text-3xl font-bold mb-1">Site Health Dashboard</h1>
-      <p class="text-sm" style="color: var(--text-secondary);">Comprehensive audit powered by crawlkit. Measures SEO, security, accessibility, performance, and content quality across all pages.</p>
-    </section>
+  <main id="main-content">
+    <PhotoHero
+      src="/images/hero-dune-path.webp"
+      label="SEO & Performance"
+      title="Site Health Dashboard"
+      description="A comprehensive audit of SEO, security, accessibility, performance, and content quality across every page, run by crawlkit in CI."
+      ratio="16 / 6"
+      minH={420}
+    />
 
     <!-- Section 1: Overall Audit Score -->
     <section class="px-6 md:px-12 lg:px-24 py-8 border-t" style="border-color: var(--border);">

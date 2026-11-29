@@ -1,0 +1,60 @@
+---
+/**
+ * PhotoHero — full-bleed photographic hero with the headline set over
+ * the image on a token scrim. One component owns the device so every
+ * page starts with the same grammar.
+ *
+ * Props:
+ *   src         image path (wide crop, aim 16:7 or wider source)
+ *   alt         empty string = decorative band (aria-hidden img)
+ *   label       small eyebrow above the title (optional)
+ *   title       page headline (required)
+ *   description intro paragraph (optional)
+ *   ratio       band aspect (default 16 / 7)
+ *   minH        minimum band height px (default 460)
+ */
+interface Props {
+  src: string;
+  alt?: string;
+  label?: string;
+  title: string;
+  description?: string;
+  ratio?: string;
+  minH?: number;
+}
+
+const { src, alt = '', label, title, description, ratio = '16 / 7', minH = 460 } = Astro.props;
+---
+
+<section
+  class="relative w-full overflow-clip"
+  style={`aspect-ratio: ${ratio}; min-height: ${minH}px;`}
+>
+  <img
+    src={src}
+    alt={alt}
+    class="absolute inset-0 w-full h-full object-cover"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div
+    class="absolute inset-0"
+    style="background: linear-gradient(to top, var(--bg-primary) 0%, transparent 55%);"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="absolute bottom-0 left-0 right-0 px-6 md:px-12 lg:px-24 pb-10">
+    {label && <p class="label mb-4">{label}</p>}
+    <h1
+      class="text-4xl md:text-6xl font-bold mb-3"
+      style="font-family: var(--font-display, 'Fraunces', Georgia, serif); letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; color: var(--text-primary);"
+    >
+      {title}
+    </h1>
+    {description && (
+      <p class="text-base md:text-lg max-w-xl" style="color: var(--text-secondary);">
+        {description}
+      </p>
+    )}
+  </div>
+</section>
