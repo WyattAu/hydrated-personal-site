@@ -271,6 +271,33 @@ const webPageSchema = {
             }).catch(function () {});
           } catch (e) {}
         }
+        // MEAS-03: sampled first-party web vitals (10% of page views).
+        // LCP + CLS only; INP deliberately skipped (needs heavier
+        // attribution). Sent on page hide; no third-party scripts.
+        if (Math.random() < 0.1) {
+          var lcp = 0, cls = 0;
+          try {
+            new PerformanceObserver(function (l) {
+              var es = l.getEntries();
+              if (es.length) lcp = es[es.length - 1].startTime;
+            }).observe({ type: 'largest-contentful-paint', buffered: true });
+            new PerformanceObserver(function (l) {
+              for (var i = 0; i < l.getEntries().length; i++) {
+                if (!l.getEntries()[i].hadRecentInput) cls += l.getEntries()[i].value;
+              }
+            }).observe({ type: 'layout-shift', buffered: true });
+          } catch (e) {}
+          var vitalsSent = false;
+          function sendVitals() {
+            if (vitalsSent || !lcp) return;
+            vitalsSent = true;
+            send({ kind: 'vitals', lcp: Math.round(lcp), cls: Math.round(cls * 1000) / 1000, path: location.pathname });
+          }
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') sendVitals();
+          });
+          window.addEventListener('pagehide', sendVitals);
+        }
         window.addEventListener('error', function (e) {
           send({
             kind: 'error',

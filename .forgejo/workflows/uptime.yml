@@ -97,6 +97,16 @@ jobs:
             path: /api/weather?lat=22.32&lon=114.17
           - name: Exchange Rates
             path: /api/exchange-rates
+          - name: Kp 1-minute
+            path: /api/kp-1m
+          - name: GOES X-rays
+            path: /api/xrays
+          - name: SWPC Forecast
+            path: /api/swpc-forecast
+          - name: LLM Benchmarks
+            path: /api/llm-benchmarks
+          - name: Arxiv Papers
+            path: /api/arxiv-papers
     steps:
       - name: Check ${{ matrix.endpoint.name }}
         run: |
