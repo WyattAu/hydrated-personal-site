@@ -162,7 +162,7 @@ export const GET: APIRoute = async (ctx) => {
         lowPrice: '0',
       }));
       setCache('ct', data, 10000);
-      return J(data);
+      return J(data, 200, origin, 'public, max-age=10, s-maxage=15, stale-while-revalidate=30');
     }
     return J(getCached('ct') || { error: 'unavailable' });
   }
@@ -275,7 +275,7 @@ export const GET: APIRoute = async (ctx) => {
     if (d) {
       const validated = validateOrPass(v.array(KpIndexSchema), d, 'kp-index');
       setCache('kp', validated, 600000);
-      return J(validated);
+      return J(validated, 200, origin, 'public, max-age=300, s-maxage=600, stale-while-revalidate=3600');
     }
     return J(getCached('kp') || { error: 'unavailable' });
   }
@@ -298,7 +298,7 @@ export const GET: APIRoute = async (ctx) => {
         .map((r) => ({ t: r.time_tag, kp: r.estimated_kp, idx: r.kp_index }));
       const out = { current: rows[rows.length - 1] ?? null, series };
       setCache('kp1m', out, 120000);
-      return J(out);
+      return J(out, 200, origin, 'public, max-age=60, s-maxage=120, stale-while-revalidate=600');
     }
     return J(getCached('kp1m') || { error: 'unavailable' });
   }
@@ -479,7 +479,7 @@ export const GET: APIRoute = async (ctx) => {
       if (!chartRes.ok) throw new Error(`Yahoo ${chartRes.status}`);
       const d = await chartRes.json();
       setCache(ck, d, 300000);
-      return J(d);
+      return J(d, 200, origin, 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400');
     } catch {
       return J(getCached(ck) || { error: 'unavailable' });
     }
@@ -801,7 +801,7 @@ function auditLog(_method: string, _path: string, _status: number, _durationMs: 
   }
 }
 
-function J(data: unknown, status = 200, origin?: string | null): Response {
+function J(data: unknown, status = 200, origin?: string | null, cache?: string): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -812,6 +812,7 @@ function J(data: unknown, status = 200, origin?: string | null): Response {
       'Access-Control-Allow-Origin': origin || '*',
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      ...(cache ? { 'Cache-Control': cache } : {}),
     },
   });
 }
