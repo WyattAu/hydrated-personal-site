@@ -218,7 +218,7 @@ export function useLlmData() {
       }
       // Fallback: try the Worker directly
       try {
-        const res = await fetch('https://hydrated-worker.wyatt-au.workers.dev/api/llm-benchmarks');
+        const res = await fetch(`${apiBase()}/api/llm-benchmarks`);
         if (!res.ok) throw new Error(`Worker returned ${res.status}`);
         const raw = await res.json();
         if (raw?.error) throw new Error(raw.error);

@@ -515,7 +515,7 @@ html {
 }
 
 h1, h2, h3 {
-  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-family: var(--font-display, Georgia, serif);
   font-weight: 600;
   letter-spacing: -0.02em;
 }

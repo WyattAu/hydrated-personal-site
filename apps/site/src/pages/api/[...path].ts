@@ -244,8 +244,6 @@ export const GET: APIRoute = async (ctx) => {
     'aurora-history',
     'metrics',
     'beacon',
-    'swpc-plasma',
-    'swpc-mag',
     'arxiv-papers',
   ];
   if (WORKER_ROUTES.includes(path)) {
@@ -281,6 +279,42 @@ export const GET: APIRoute = async (ctx) => {
       return J(validated, 200, origin, 'public, max-age=300, s-maxage=600, stale-while-revalidate=3600');
     }
     return J(getCached('kp') || { error: 'unavailable' });
+    });
+  }
+  if (path === 'xrays') {
+    // GOES primary X-ray flux (1-day, 1-min cadence) — proxied so the
+    // client never hits NOAA directly (edge-cached, theme-safe CORS).
+    return withEdgeCache(url, async () => {
+    const c = getCached('xrays');
+    if (c) return J(c);
+    const res = await fetch('https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json', {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return J(getCached('xrays') || { error: 'unavailable' }, 200, origin);
+    // Slim: the console charts only the long channel (0.1-0.8 nm) and
+    // two fields per point; the raw feed is ~600KB with both channels
+    // and 4 fields. Server-side filter keeps it ~150KB.
+    const raw = (await res.json()) as Array<{ energy?: string; time_tag?: string; flux?: number }>;
+    const d = raw
+      .filter((p) => p.energy === '0.1-0.8nm')
+      .map((p) => ({ time_tag: p.time_tag, flux: p.flux }));
+    setCache('xrays', d, 300000);
+    return J(d, 200, origin, 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+    });
+  }
+  if (path === 'swpc-forecast') {
+    // NOAA 3-day forecast text product (updated ~daily) — proxied text.
+    return withEdgeCache(url, async () => {
+    const c = getCached('swfc');
+    if (c) return J(c);
+    const res = await fetch('https://services.swpc.noaa.gov/text/3-day-forecast.txt', {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return J(getCached('swfc') || { error: 'unavailable' }, 200, origin);
+    const text = await res.text();
+    const out = { text, fetchedAt: new Date().toISOString() };
+    setCache('swfc', out, 1800000);
+    return J(out, 200, origin, 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400');
     });
   }
   if (path === 'kp-1m') {

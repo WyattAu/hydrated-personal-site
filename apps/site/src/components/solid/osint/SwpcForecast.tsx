@@ -1,3 +1,4 @@
+import { apiBase } from '../../../lib/api-base';
 import { For, createSignal, onMount } from 'solid-js';
 
 /**
@@ -56,9 +57,9 @@ export default function SwpcForecast() {
 
   onMount(async () => {
     try {
-      const res = await fetch('https://services.swpc.noaa.gov/text/3-day-forecast.txt');
+      const res = await fetch(`${apiBase()}/api/swpc-forecast`);
       if (!res.ok) throw new Error(`SWPC ${res.status}`);
-      const text = await res.text();
+      const text = ((await res.json()) as { text: string }).text;
       const parsed = parseForecast(text);
       if (parsed.length === 0) throw new Error('parse: no Kp table');
       setDays(parsed);

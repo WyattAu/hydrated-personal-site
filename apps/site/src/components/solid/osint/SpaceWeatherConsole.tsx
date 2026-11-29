@@ -1,3 +1,4 @@
+import { apiBase } from '../../../lib/api-base';
 import { For, createSignal, onMount } from 'solid-js';
 
 /**
@@ -46,7 +47,7 @@ export default function SpaceWeatherConsole() {
 
   onMount(async () => {
     try {
-      const res = await fetch('https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json');
+      const res = await fetch(`${apiBase()}/api/xrays`);
       if (!res.ok) throw new Error(`SWPC ${res.status}`);
       const d = (await res.json()) as XRayPoint[];
       const long = d.filter((p) => p.energy === LONG_CHANNEL && p.flux > 0);

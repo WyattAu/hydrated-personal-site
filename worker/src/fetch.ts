@@ -27,7 +27,7 @@ export async function fetchJson(
     try {
       const data = await retryWithBackoff(
         async () => {
-          const res = await fetch(url, init);
+          const res = await fetch(url, { ...init, signal: AbortSignal.timeout(10000) });
           if (!res.ok) throw new Error(`Upstream error: ${res.status}`);
           return await res.json();
         },
