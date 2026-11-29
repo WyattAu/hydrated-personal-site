@@ -29,7 +29,7 @@ import '../styles/base.css';
 
     <!-- Section 1: Overall Audit Score -->
     <section class="px-6 md:px-12 lg:px-24 py-8 border-t" style="border-color: var(--border);">
-      <AppErrorBoundary client:load>
+      <AppErrorBoundary client:visible>
         <SeoAuditReport client:load />
       </AppErrorBoundary>
     </section>
@@ -120,23 +120,23 @@ import '../styles/base.css';
       <h2 class="text-xl md:text-2xl font-bold mb-4">Analyze Any Page</h2>
       <p class="mb-4 text-sm" style="color: var(--text-secondary);">Enter a URL and analyze it in your browser using Rust/WASM, no server round-trip needed.</p>
       <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
-        <AppErrorBoundary client:load>
-          <SeoAnalyzer client:load />
+        <AppErrorBoundary client:visible>
+          <SeoAnalyzer client:visible />
         </AppErrorBoundary>
       </div>
     </section>
 
     <!-- Section 3: Page Analysis -->
     <section class="px-6 md:px-12 lg:px-24 py-8 border-t" style="border-color: var(--border);">
-      <AppErrorBoundary client:load>
-        <SeoPageList client:load />
+      <AppErrorBoundary client:visible>
+        <SeoPageList client:visible />
       </AppErrorBoundary>
     </section>
 
     <!-- Section 4: Recommendations -->
     <section class="px-6 md:px-12 lg:px-24 py-8 border-t" style="border-color: var(--border);">
-      <AppErrorBoundary client:load>
-        <SeoRecommendations client:load />
+      <AppErrorBoundary client:visible>
+        <SeoRecommendations client:visible />
       </AppErrorBoundary>
     </section>
 

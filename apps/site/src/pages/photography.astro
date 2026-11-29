@@ -6,28 +6,20 @@ import PhotoHero from '../components/astro/PhotoHero.astro';
 interface Shot {
   src: string;
   alt: string;
-  span: string;
+  span?: string;
   ratio: string;
 }
 
-/**
- * Layout grammar:
- * - one hero band with the headline set over a token scrim
- * - city nights as a staggered mosaic (feature tile rises above the row,
- *   bottoms baseline-aligned)
- * - fog as a uniform five-tile strip (a series keeps a series' rhythm)
- * - highlands as large two-up plates
- * - no per-image captions: one credit line at the end
- */
-const cityFeature: Shot[] = [
-  { src: '/images/photo-hk-peak.webp', alt: 'Hong Kong seen from the Peak, high-rises below', span: 'md:col-span-6', ratio: '4 / 5' },
-  { src: '/images/photo-tram-night.webp', alt: 'Tram rails and wet pavement after rain at night', span: 'md:col-span-3', ratio: '3 / 4' },
-  { src: '/images/photo-tower-street.webp', alt: 'Cyclists and high-rises at street level', span: 'md:col-span-3', ratio: '3 / 4' },
-];
+const thumb = (p: string): string => p.replace('.webp', '-thumb.webp');
+const thumbAvif = (p: string): string => p.replace('.webp', '-thumb.avif');
 
-const cityRow: Shot[] = [
-  { src: '/images/photo-st-pancras.webp', alt: 'Gothic clock tower of St Pancras station, London', span: 'md:col-span-4', ratio: '3 / 4' },
-  { src: '/images/photo-lit-facade.webp', alt: 'Night facade with lit arched windows', span: 'md:col-span-4', ratio: '3 / 4' },
+const cityNights: Shot[] = [
+  { src: '/images/photo-hk-night.webp', alt: 'Victoria Harbour high-rises lit at night', ratio: '4 / 5' },
+  { src: '/images/photo-tram-night.webp', alt: 'Tram rails and wet pavement after rain at night', ratio: '3 / 4' },
+  { src: '/images/photo-tower-street.webp', alt: 'Cyclists and high-rises at street level', ratio: '3 / 4' },
+  { src: '/images/photo-st-pancras.webp', alt: 'Gothic clock tower of St Pancras station, London', ratio: '3 / 4' },
+  { src: '/images/photo-hk-peak.webp', alt: 'Hong Kong seen from the Peak, high-rises below', ratio: '3 / 4' },
+  { src: '/images/photo-lit-facade.webp', alt: 'Night facade with lit arched windows', ratio: '3 / 4' },
 ];
 
 const wide: Shot[] = [
@@ -37,24 +29,26 @@ const wide: Shot[] = [
 ];
 
 const fog: Shot[] = [
-  { src: '/images/photo-fog-crossing.webp', alt: 'Empty zebra crossing on a foggy street at night', span: '', ratio: '3 / 4' },
-  { src: '/images/photo-fog-street.webp', alt: 'Street lamps in heavy fog', span: '', ratio: '3 / 4' },
-  { src: '/images/photo-fog-bus.webp', alt: 'Bus approaching through night fog', span: '', ratio: '3 / 4' },
-  { src: '/images/photo-fog-autumn.webp', alt: 'Wet autumn leaves under street lamps in fog', span: '', ratio: '3 / 4' },
-  { src: '/images/photo-fog-lamps.webp', alt: 'Rows of street lamps disappearing into fog', span: '', ratio: '3 / 4' },
+  { src: '/images/photo-fog-crossing.webp', alt: 'Empty zebra crossing on a foggy street at night', ratio: '3 / 4' },
+  { src: '/images/photo-fog-street.webp', alt: 'Street lamps in heavy fog', ratio: '3 / 4' },
+  { src: '/images/photo-fog-bus.webp', alt: 'Bus approaching through night fog', ratio: '3 / 4' },
+  { src: '/images/photo-fog-autumn.webp', alt: 'Wet autumn leaves under street lamps in fog', ratio: '3 / 4' },
+  { src: '/images/photo-fog-lamps.webp', alt: 'Rows of street lamps disappearing into fog', ratio: '3 / 4' },
 ];
 
 const highlands: Shot[] = [
-  { src: '/images/photo-loch-heather.webp', alt: 'Loch, heather, and a lone tree', span: '', ratio: '16 / 9' },
-  { src: '/images/photo-loch-islands.webp', alt: 'A loch scattered with wooded islands', span: '', ratio: '16 / 9' },
-  { src: '/images/photo-highland-valley.webp', alt: 'Green valley between highland ridges', span: '', ratio: '16 / 9' },
-  { src: '/images/photo-bay-boats.webp', alt: 'Boats moored in a bay between green hills', span: '', ratio: '16 / 9' },
+  { src: '/images/photo-loch-heather.webp', alt: 'Loch, heather, and a lone tree', ratio: '16 / 9' },
+  { src: '/images/photo-loch-islands.webp', alt: 'A loch scattered with wooded islands', ratio: '16 / 9' },
+  { src: '/images/photo-highland-valley.webp', alt: 'Green valley between highland ridges', ratio: '16 / 9' },
+  { src: '/images/photo-bay-boats.webp', alt: 'Boats moored in a bay between green hills', ratio: '16 / 9' },
 ];
 
 const places: Shot[] = [
   { src: '/images/photo-hardware.webp', alt: 'Hand holding memory modules over an open laptop motherboard', ratio: '3 / 4' },
   { src: '/images/photo-library.webp', alt: 'Library shelves full of books', ratio: '3 / 4' },
 ];
+
+const church = { src: '/images/photo-church-snow.webp', alt: 'Church and bare trees after snow' };
 ---
 
 <BaseLayout
@@ -74,43 +68,31 @@ const places: Shot[] = [
     <section class="py-12 px-6 md:px-12 lg:px-24 border-t" style="border-color: var(--border);">
       <p class="label mb-8">City nights</p>
       <div class="grid grid-cols-2 md:grid-cols-12 gap-4 items-end">
-        {cityFeature.map((s) => (
-          <img
-            src={s.src}
-            alt={s.alt}
-            loading="lazy"
-            class={`w-full border ${s.span}`}
-            style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
-          />
+        {cityNights.map((s, i) => (
+          <picture class={i === 0 ? 'md:col-span-6' : 'md:col-span-3'}>
+            <source srcset={thumbAvif(s.src)} type="image/avif" />
+            <img
+              src={thumb(s.src)}
+              alt={s.alt}
+              loading="lazy"
+              class="w-full border"
+              style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
+            />
+          </picture>
         ))}
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-12 gap-4 mt-4">
-        {cityRow.map((s) => (
-          <img
-            src={s.src}
-            alt={s.alt}
-            loading="lazy"
-            class={`w-full border ${s.span}`}
-            style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
-          />
-        ))}
-        <img
-          src="/images/photo-church-snow.webp"
-          alt="Church and bare trees after snow"
-          loading="lazy"
-          class="w-full border md:col-span-4"
-          style="border-color: var(--border); aspect-ratio: 3 / 4; object-fit: cover; min-width: 0;"
-        />
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
         {wide.map((s) => (
-          <img
-            src={s.src}
-            alt={s.alt}
-            loading="lazy"
-            class="w-full border"
-            style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
-          />
+          <picture>
+            <source srcset={thumbAvif(s.src)} type="image/avif" />
+            <img
+              src={thumb(s.src)}
+              alt={s.alt}
+              loading="lazy"
+              class="w-full border"
+              style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
+            />
+          </picture>
         ))}
       </div>
     </section>
@@ -120,13 +102,16 @@ const places: Shot[] = [
       <p class="label mb-8">Fog</p>
       <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
         {fog.map((s) => (
-          <img
-            src={s.src}
-            alt={s.alt}
-            loading="lazy"
-            class="w-full border"
-            style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
-          />
+          <picture>
+            <source srcset={thumbAvif(s.src)} type="image/avif" />
+            <img
+              src={thumb(s.src)}
+              alt={s.alt}
+              loading="lazy"
+              class="w-full border"
+              style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
+            />
+          </picture>
         ))}
       </div>
     </section>
@@ -136,13 +121,16 @@ const places: Shot[] = [
       <p class="label mb-8">Highlands &amp; water</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {highlands.map((s) => (
-          <img
-            src={s.src}
-            alt={s.alt}
-            loading="lazy"
-            class="w-full border"
-            style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
-          />
+          <picture>
+            <source srcset={thumbAvif(s.src)} type="image/avif" />
+            <img
+              src={thumb(s.src)}
+              alt={s.alt}
+              loading="lazy"
+              class="w-full border"
+              style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
+            />
+          </picture>
         ))}
       </div>
     </section>
@@ -152,31 +140,36 @@ const places: Shot[] = [
       <p class="label mb-8">Work &amp; places</p>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
         {places.map((s) => (
+          <picture>
+            <source srcset={thumbAvif(s.src)} type="image/avif" />
+            <img
+              src={thumb(s.src)}
+              alt={s.alt}
+              loading="lazy"
+              class="w-full border"
+              style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
+            />
+          </picture>
+        ))}
+        <picture class="md:col-span-3">
+          <source srcset={thumbAvif(church.src)} type="image/avif" />
           <img
-            src={s.src}
-            alt={s.alt}
+            src={thumb(church.src)}
+            alt={church.alt}
             loading="lazy"
             class="w-full border"
-            style={`border-color: var(--border); aspect-ratio: ${s.ratio}; object-fit: cover; min-width: 0;`}
+            style="border-color: var(--border); aspect-ratio: 21 / 9; object-fit: cover; min-width: 0;"
           />
-        ))}
-        <img
-          src="/images/photo-church-snow.webp"
-          alt="Church and bare trees after snow"
-          loading="lazy"
-          class="w-full border md:col-span-3"
-          style="border-color: var(--border); aspect-ratio: 21 / 9; object-fit: cover; min-width: 0;"
-        />
+        </picture>
       </div>
     </section>
 
     <section class="py-8 px-6 md:px-12 lg:px-24 pb-24 border-t" style="border-color: var(--border);">
       <p class="text-sm" style="color: var(--text-secondary); max-width: 720px;">
         All photographs my own, processed to WebP, metadata stripped.
-        A few anchor other pages:
-        the harbour pair on
+        A few anchor other pages: the harbour pair on
         <a href="/dossier" class="hover:underline" style="color: var(--accent);">dossier</a>,
-        the workbench and fog on
+        the workbench on
         <a href="/uses" class="hover:underline" style="color: var(--accent);">uses</a>.
         Storm and geomagnetism instrument data lives separately on
         <a href="/world" class="hover:underline" style="color: var(--accent);">world</a>.

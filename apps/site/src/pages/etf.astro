@@ -101,12 +101,12 @@ import '../styles/base.css';
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
           <AppErrorBoundary client:load>
-            <EtfRiskReturnScatter client:load />
+            <EtfRiskReturnScatter client:visible />
           </AppErrorBoundary>
         </div>
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
           <AppErrorBoundary client:load>
-            <EtfMonteCarlo client:load />
+            <EtfMonteCarlo client:visible />
           </AppErrorBoundary>
         </div>
       </div>
@@ -115,12 +115,12 @@ import '../styles/base.css';
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
           <AppErrorBoundary client:load>
-            <EtfDrawdownChart client:load />
+            <EtfDrawdownChart client:visible />
           </AppErrorBoundary>
         </div>
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
           <AppErrorBoundary client:load>
-            <EtfVaR client:load />
+            <EtfVaR client:visible />
           </AppErrorBoundary>
         </div>
       </div>
@@ -129,7 +129,7 @@ import '../styles/base.css';
       <div class="grid grid-cols-1 gap-6">
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
           <AppErrorBoundary client:load>
-            <EtfSectorRadar client:load />
+            <EtfSectorRadar client:visible />
           </AppErrorBoundary>
         </div>
       </div>

@@ -228,10 +228,10 @@ const employment = [
         Real-time, client-side computations powered by WebAssembly. No server round-trips.
       </p>
       <!-- Live interactive showcase (glass cards) -->
-      <StarBorder client:load color="var(--accent)" thickness={1} class="mb-6">
+      <StarBorder client:visible color="var(--accent)" thickness={1} class="mb-6">
       <div class="glass-card mb-6">
         <p class="section-label">LIVE, BINANCE WS</p>
-        <LiveTicker client:load />
+        <LiveTicker client:visible />
       </div>
       </StarBorder>
 
@@ -239,12 +239,12 @@ const employment = [
         <div class="glass-card">
           <p class="section-label">SVI VOL SURFACE</p>
           <p class="text-sm mb-4" style="color: var(--text-secondary);">Quasi-explicit SVI calibration from live Deribit option chains. Computed in WASM.</p>
-          <VolSurface client:load />
+          <VolSurface client:visible />
         </div>
         <div class="glass-card">
           <p class="section-label">WALK-FORWARD BACKTEST</p>
           <p class="text-sm mb-4" style="color: var(--text-secondary);">Three strategies. Fitted per window. Net of slippage and commission. No look-ahead.</p>
-          <PortfolioBacktest client:load />
+          <PortfolioBacktest client:visible />
         </div>
         <div class="glass-card md:col-span-2 lg:col-span-3">
           <p class="section-label">FOURIER SERIES, TIME VS FREQUENCY</p>
@@ -354,7 +354,7 @@ const employment = [
         <div>
           <p class="font-mono text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--accent);">Send a Message</p>
           <AppErrorBoundary client:load>
-            <ContactForm client:load />
+            <ContactForm client:visible />
           </AppErrorBoundary>
         </div>
       </div>
@@ -364,7 +364,7 @@ const employment = [
   <Footer />
 
   <ThemeToggle client:load />
-  <CommandPalette client:load />
+  <CommandPalette client:idle />
   <ToasterWrapper client:load />
 
   <style>

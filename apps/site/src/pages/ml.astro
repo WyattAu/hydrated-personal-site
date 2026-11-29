@@ -50,7 +50,7 @@ import '../styles/animations.css';
       <p class="label mb-2">Model Analytics</p>
       <h2 class="text-xl md:text-2xl font-bold mb-4">Benchmark Visualizations</h2>
       <p class="mb-4 text-sm" style="color: var(--text-secondary);">Compare language models on intelligence, speed, and cost dimensions.</p>
-      <AppErrorBoundary client:load>
+      <AppErrorBoundary client:visible>
         <ScatterPlots client:load />
       </AppErrorBoundary>
     </section>
@@ -61,7 +61,7 @@ import '../styles/animations.css';
       <h2 class="text-xl md:text-2xl font-bold mb-4">Multi-Benchmark Radar</h2>
       <p class="mb-4 text-sm" style="color: var(--text-secondary);">Compare top models across all benchmark dimensions simultaneously.</p>
       <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
-        <AppErrorBoundary client:load><ModelRadarChart client:load /></AppErrorBoundary>
+        <AppErrorBoundary client:visible><ModelRadarChart client:load /></AppErrorBoundary>
       </div>
     </section>
 
@@ -71,7 +71,7 @@ import '../styles/animations.css';
       <h2 class="text-xl md:text-2xl font-bold mb-4">Throughput Simulator</h2>
       <p class="mb-4 text-sm" style="color: var(--text-secondary);">Estimate theoretical inference throughput from model parameters, quantization, and hardware bandwidth.</p>
       <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
-        <AppErrorBoundary client:load><InferenceSimulator client:load /></AppErrorBoundary>
+        <AppErrorBoundary client:visible><InferenceSimulator client:load /></AppErrorBoundary>
       </div>
     </section>
 
@@ -81,7 +81,7 @@ import '../styles/animations.css';
       <h2 class="text-xl md:text-2xl font-bold mb-4">GPU Requirement Calculator</h2>
       <p class="mb-4 text-sm" style="color: var(--text-secondary);">Input model parameters, quantization, and serving engine to find compatible GPUs with estimated throughput.</p>
       <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
-        <AppErrorBoundary client:load><GpuSuggestion client:load /></AppErrorBoundary>
+        <AppErrorBoundary client:visible><GpuSuggestion client:load /></AppErrorBoundary>
       </div>
     </section>
 
@@ -121,8 +121,8 @@ import '../styles/animations.css';
       <h2 class="text-xl md:text-2xl font-bold mb-4">LLM Benchmark Table</h2>
       <p class="mb-4 text-sm" style="color: var(--text-secondary);">Sortable comparison across MMLU, HumanEval, GSM8K, HellaSwag, ARC, and TruthfulQA benchmarks.</p>
       <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
-        <AppErrorBoundary client:load>
-          <LlmBenchmarkTable client:load />
+        <AppErrorBoundary client:visible>
+          <LlmBenchmarkTable client:visible />
         </AppErrorBoundary>
       </div>
     </section>
@@ -132,8 +132,8 @@ import '../styles/animations.css';
       <p class="label mb-2">Research</p>
       <h2 class="text-xl md:text-2xl font-bold mb-4">Latest ArXiv Papers</h2>
       <p class="mb-4 text-sm" style="color: var(--text-secondary);">Newest submissions in AI, Machine Learning, and Computation & Language. Updated hourly.</p>
-      <AppErrorBoundary client:load>
-        <ArxivPapers client:load />
+      <AppErrorBoundary client:visible>
+        <ArxivPapers client:visible />
       </AppErrorBoundary>
     </section>
 
