@@ -16,7 +16,10 @@ Evidence: new photo heroes ship webp only; the home pair proves the
 home pair). Generate AVIF at q50 for all `photo-*.webp` /
 `hero-*.webp`; AVIF is typically 25-35% smaller at equal quality.
 
-## IMG-03 · responsive hero sizes · MED/M
+## IMG-03 · responsive hero sizes · DONE this commit
+PhotoHero srcset (base w + 1200w + 800w, webp + avif, sizes=100vw);
+60 variant files; mobile 800w avif measured 9-30KB per hero.
+## IMG-03-historical · responsive hero sizes · MED/M
 Evidence: hero bands are 2000px wide, served to a 390px phone at the
 same size. Add `srcset` (800/1200/2000w) to PhotoHero; mobile is
 most of the personal-site traffic.

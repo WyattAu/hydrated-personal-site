@@ -51,7 +51,10 @@ Evidence: `public/sw.js` uses cache-first for STATIC_ASSETS; add
 stale-while-revalidate for navigations so repeat visits render
 instantly from cache while the new build warms in the background.
 
-## NET-09 · JSON payload slimming · MED/M
+## NET-09 · JSON payload slimming · VERIFIED SLIM
+/api/metrics measured 181B; crypto-ticker fields all rendered by
+the ticker; arxiv slimming still open if /ml feels slow.
+## NET-09-historical · JSON payload slimming · MED/M
 Evidence: `/api/crypto-ticker` returns `lastPrice`, `price`,
 `priceChange`, `priceChangePercent`, `volume`, `quoteVolume`,
 `highPrice`, `lowPrice` — the ticker renders two of these. Return

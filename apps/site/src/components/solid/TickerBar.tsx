@@ -37,15 +37,25 @@ export default function TickerBar() {
     }
   }
 
+  function onVisibility(): void {
+    if (document.visibilityState === 'visible') fetchTickers();
+  }
+
   function isPositive(change: string): boolean {
     return Number.parseFloat(change) >= 0;
   }
 
   onMount(() => {
     fetchTickers();
-    intervalId = setInterval(fetchTickers, 10_000);
+    intervalId = setInterval(() => {
+      // pause polling while the tab is hidden: hidden tabs don't need
+      // live prices, and each poll costs the visitor an API round-trip
+      if (document.visibilityState === 'visible') fetchTickers();
+    }, 10_000);
+    document.addEventListener('visibilitychange', onVisibility);
     onCleanup(() => {
       clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', onVisibility);
       abortController?.abort();
     });
   });

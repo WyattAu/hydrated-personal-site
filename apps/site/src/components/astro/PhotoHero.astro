@@ -21,9 +21,16 @@ interface Props {
   description?: string;
   ratio?: string;
   minH?: number;
+  /** intrinsic width of the base image (for srcset descriptors) */
+  w?: number;
 }
 
-const { src, alt = '', label, title, description, ratio = '16 / 7', minH = 460 } = Astro.props;
+const { src, alt = '', label, title, description, ratio = '16 / 7', minH = 460, w = 2000 } = Astro.props;
+const avif = src.replace('.webp', '.avif');
+const webp1200 = src.replace('.webp', '-1200w.webp');
+const webp800 = src.replace('.webp', '-800w.webp');
+const avif1200 = src.replace('.webp', '-1200w.avif');
+const avif800 = src.replace('.webp', '-800w.avif');
 ---
 
 <section
@@ -31,9 +38,15 @@ const { src, alt = '', label, title, description, ratio = '16 / 7', minH = 460 }
   style={`aspect-ratio: ${ratio}; min-height: ${minH}px;`}
 >
   <picture>
-    <source srcset={src.replace('.webp', '.avif')} type="image/avif" />
+    <source
+      type="image/avif"
+      srcset={`${avif} ${w}w, ${avif1200} 1200w, ${avif800} 800w`}
+      sizes="100vw"
+    />
     <img
       src={src}
+      srcset={`${src} ${w}w, ${webp1200} 1200w, ${webp800} 800w`}
+      sizes="100vw"
       alt={alt}
       class="absolute inset-0 w-full h-full object-cover"
       loading="eager"

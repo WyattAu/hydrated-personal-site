@@ -29,7 +29,14 @@ dynamically inside WorldMap's onMount, or `client:visible` on the
 map island with a fixed-height shell (map is at the top of /world on
 mobile, partially below on desktop). Est. save: 146 KB deferred.
 
-## HYD-04 · MetricCards bundle split · MED/M
+## HYD-04 · MetricCards bundle split · CLOSED (analyzed, no split)
+Status 2026-11-29: forensics on the 92KB chunk show it is the whole
+metric-card suite (~10 cards x their own endpoint + CountUp): a
+cohesive above-fold island, not bloat. Splitting would create N
+tiny chunks with worse request overhead. Revisit only if the
+endpoint set grows.
+(The original split proposal text below is historical.)
+## HYD-04-historical · MetricCards bundle split · MED/M
 Evidence: `dist/_astro/MetricCards.*.js` 90 KB — the second-largest
 chunk, mounted on /world and /index. Audit what it imports
 (probably shared chart utils); split so each card pulls only its
@@ -55,7 +62,10 @@ static SSR with a tiny inline script or drop the effect.
 Evidence: CommandPalette on index (client:load) — only needed on
 keystroke. `client:idle` keeps it warm without competing with LCP.
 
-## HYD-09 · island fetch dedup · MED/S
+## HYD-09 · island fetch dedup · CLOSED (superseded)
+NET-01's Cache-Control on the polled routes gives browser-level
+dedup for free: repeat fetches within max-age hit the HTTP cache.
+## HYD-09-historical · island fetch dedup · MED/S
 Evidence: several /world components fetch overlapping endpoints
 (metric cards + stale indicator + panel headers hit /api/metrics).
 Add a tiny fetch cache module (30 s in-memory dedup) in
@@ -76,7 +86,10 @@ incident).
 Evidence: confirm `devToolbar: { enabled: false }` in astro.config
 so the dev toolbar never ships.
 
-## HYD-13 · TickerBar interval backoff · LOW/S
+## HYD-13 · TickerBar interval backoff · DONE 7cc8a96+later
+Interval now no-ops when document.hidden and refreshes immediately
+on return to the tab.
+## HYD-13-historical · TickerBar interval backoff · LOW/S
 Evidence: TickerBar polls on an interval regardless of visibility.
 Pause polling on `document.visibilityState === 'hidden'`.
 

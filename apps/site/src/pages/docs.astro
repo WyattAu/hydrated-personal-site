@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Footer from '../components/astro/Footer.astro';
 import ThemeToggle from '../components/solid/ThemeToggle';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoHero from '../components/astro/PhotoHero.astro';
 import '../styles/base.css';
 import '../styles/animations.css';
 
@@ -24,7 +25,14 @@ const renderedDocs = await Promise.all(
   ogImage="/og/docs.png" description="Technical notes, architecture decisions, and infrastructure documentation.">
   <ThemeToggle client:load />
 
-  <main class="min-h-screen px-6 md:px-12 lg:px-24 pt-32 pb-12 max-w-7xl mx-auto">
+  <PhotoHero
+    src="/images/hero-st-pancras.webp"
+    w={1536}
+    label="Docs"
+    title="Documentation"
+    description="The operating documents: runbook, dependency register, postmortems, and standards."
+  />
+  <main class="min-h-screen px-6 md:px-12 lg:px-24 pb-12 max-w-7xl mx-auto">
     <div class="flex flex-col lg:flex-row gap-8">
       <!-- Sidebar -->
       <aside class="lg:w-64 shrink-0">
