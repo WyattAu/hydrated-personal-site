@@ -172,21 +172,43 @@ const education = [
       <p class="text-lg" style="color: var(--text-secondary); max-width: 640px;">
         A detailed overview of technical expertise, professional timeline, and educational background.
       </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-10">
-        <img
-          src="/images/photo-hk-storm.webp"
-          alt="Storm clouds over the Hong Kong skyline"
-          loading="lazy"
-          class="w-full border"
-          style="border-color: var(--border); aspect-ratio: 21 / 9; object-fit: cover;"
-        />
-        <img
-          src="/images/photo-bridge-dusk.webp"
-          alt="Canal bridge at dusk with apartment buildings against a gold sky"
-          loading="lazy"
-          class="w-full border"
-          style="border-color: var(--border); aspect-ratio: 21 / 9; object-fit: cover;"
-        />
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mt-10">
+        <figure class="md:col-span-5">
+          <img
+            src="/images/photo-hk-peak.webp"
+            alt="Hong Kong seen from the Peak, high-rises below"
+            loading="lazy"
+            class="w-full border"
+            style="border-color: var(--border); aspect-ratio: 4 / 5; object-fit: cover;"
+          />
+          <figcaption class="font-mono text-[10px] mt-2" style="color: var(--text-secondary);">
+            From the Peak, Hong Kong
+          </figcaption>
+        </figure>
+        <div class="md:col-span-7 grid grid-rows-2 gap-4">
+          <figure>
+            <img
+              src="/images/photo-hk-night.webp"
+              alt="Victoria Harbour high-rises lit at night"
+              loading="lazy"
+              class="w-full border"
+              style="border-color: var(--border); aspect-ratio: 16 / 6; object-fit: cover;"
+            />
+          </figure>
+          <figure>
+            <img
+              src="/images/photo-hk-storm.webp"
+              alt="Storm clouds over the Hong Kong skyline"
+              loading="lazy"
+              class="w-full border"
+              style="border-color: var(--border); aspect-ratio: 16 / 6; object-fit: cover;"
+            />
+            <figcaption class="font-mono text-[10px] mt-2" style="color: var(--text-secondary);">
+              Victoria Harbour: night and storm. More in
+              <a href="/photography" class="hover:underline" style="color: var(--accent);">photography</a>.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
