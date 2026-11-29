@@ -523,8 +523,8 @@ h1, h2, h3 {
 /* Glass-morphism card */
 .glass-card {
   padding: 24px;
-  border: 1px solid var(--glass-border, rgba(201, 168, 108, 0.12));
-  background: var(--glass-bg, rgba(16, 24, 40, 0.72));
+  border: 1px solid var(--border);
+  background: var(--bg-card);
   backdrop-filter: blur(12px);
   border-radius: 4px;
   transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
@@ -545,7 +545,7 @@ h1, h2, h3 {
 }
 
 .glass-card:hover {
-  border-color: rgba(201, 168, 108, 0.3);
+  border-color: var(--accent);
   transform: translateY(-2px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }

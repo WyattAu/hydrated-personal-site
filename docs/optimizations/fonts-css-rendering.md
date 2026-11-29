@@ -55,3 +55,16 @@ reduce fallback.
 Evidence: no analytics/fonts from third parties today (privacy + a
 perf win already banked); keep it that way — any future addition
 goes through this file first.
+
+## FCR-11 · plychart chart panels: theme-aware canvas background · NEW 2026-11-29 · MED/M
+Evidence: the plychart engine fills chart panels with its own dark
+palette (#0a0e17-family) regardless of theme — in LIGHT theme the
+home quant cards (SVI surface, walk-forward backtest, weights
+heatmap) show near-black interiors inside light cards. Confirmed via
+Playwright on prod (light + dark screenshots, 2026-11-29). The
+theme-changed re-render plumbing now exists (plychart-render
+registry + theme-changed event from ThemeToggle); the remaining work
+is inside the vendored plychart draw: accept a panel background from
+the theme tokens (or draw transparent and let the card background
+show). Effort M because the engine is vendored from the plychart
+crate; prefer fixing upstream and re-vendoring (dogfood policy).

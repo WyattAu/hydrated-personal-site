@@ -484,11 +484,29 @@ export async function renderPlychart(
  * Call inside a component; pair with a createEffect that calls render
  * on data changes.
  */
+// Theme-change re-render registry: every live plychart canvas
+// registers its render closure; a single document listener re-runs
+// them all when the theme flips. Fixes stale-theme canvases (the
+// dark canvases on light theme).
+const themeRerenders = new Set<() => void>();
+let themeListener: (() => void) | undefined;
+
+function onThemeChange(render: () => void): void {
+  themeRerenders.add(render);
+  if (!themeListener) {
+    themeListener = () => {
+      for (const fn of themeRerenders) fn();
+    };
+    document.addEventListener('theme-changed', themeListener);
+  }
+}
+
 export function usePlychartAuto(canvasId: () => string, render: () => void) {
   let observer: ResizeObserver | undefined;
   let observedEl: Element | null = null;
 
   onMount(() => {
+    onThemeChange(render);
     if (typeof ResizeObserver === 'undefined') return;
     // Canvas may be conditionally rendered (Show when=data) and REPLACED
     // on every loading toggle. Keep a slow poll alive: (re)observe the

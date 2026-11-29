@@ -17,6 +17,7 @@ function applyTheme(theme: Theme) {
   // here used to fork and override the curated themes (black+cyan
   // midnight-navy instead of navy+gold).
   document.documentElement.setAttribute('data-theme', theme);
+  window.dispatchEvent(new CustomEvent('theme-changed'));
 }
 
 export default function ThemeToggle() {

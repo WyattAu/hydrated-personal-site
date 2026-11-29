@@ -228,10 +228,10 @@ const employment = [
         Real-time, client-side computations powered by WebAssembly. No server round-trips.
       </p>
       <!-- Live interactive showcase (glass cards) -->
-      <StarBorder client:visible color="var(--accent)" thickness={1} class="mb-6">
+      <StarBorder client:load color="var(--accent)" thickness={1} backgroundColor="var(--bg-card)" class="mb-6">
       <div class="glass-card mb-6">
         <p class="section-label">LIVE, BINANCE WS</p>
-        <LiveTicker client:visible />
+        <LiveTicker client:load />
       </div>
       </StarBorder>
 

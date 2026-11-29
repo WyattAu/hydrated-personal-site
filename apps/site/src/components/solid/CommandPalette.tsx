@@ -75,10 +75,9 @@ export default function CommandPalette() {
 
   onMount(() => {
     function handleGlobalKey(e: KeyboardEvent) {
-      if (e.key === '/' && !isOpen() && !isInputFocused()) {
-        e.preventDefault();
-        open();
-      }
+      // '/' was removed as a summon key: it swallowed the keystroke
+      // globally (Firefox quick-find) and read as input theft. The
+      // standard Ctrl/Cmd+K remains.
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
         if (isOpen()) {
