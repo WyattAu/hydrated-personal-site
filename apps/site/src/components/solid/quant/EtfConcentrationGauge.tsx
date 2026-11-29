@@ -56,7 +56,7 @@ export default function EtfConcentrationGauge(props: { holdings: Holding[] }) {
     if (!canvas || !result()) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     canvas.width = rect.width * dpr;
     canvas.height = 200 * dpr;

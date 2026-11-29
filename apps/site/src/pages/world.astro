@@ -229,29 +229,29 @@ const datasetSchema = {
         <AssetSelector client:load />
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><WalkForwardBacktester client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><PortfolioBacktest client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><VolSurface client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><MonteCarloFan client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><VolatilityForecast client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><RiskMetrics client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><GreeksDashboard client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><OrderBookDepth client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><TradeTape client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><PriceAlerts client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><LiquidityMetrics client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><RegimeDetector client:visible /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><RealizedVolDecomposition client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><RollingFactorExposure client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><KellyCalculator client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><CommodityTermStructure client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><RiskRatios client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><IvSolver client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><WeekRange52 client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><VwapTracker client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><VolumeProfile client:load /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><FibonacciLevels client:load /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><OptionsPayoff client:load /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><WalkForwardBacktester client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><PortfolioBacktest client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><VolSurface client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><MonteCarloFan client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><VolatilityForecast client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><RiskMetrics client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><GreeksDashboard client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><OrderBookDepth client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><TradeTape client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><PriceAlerts client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><LiquidityMetrics client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><RegimeDetector client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><RealizedVolDecomposition client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><RollingFactorExposure client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><KellyCalculator client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><CommodityTermStructure client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><RiskRatios client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><IvSolver client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><WeekRange52 client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><VwapTracker client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><VolumeProfile client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><FibonacciLevels client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><OptionsPayoff client:visible /></AppErrorBoundary></div>
       </div>
     </section>
 
@@ -260,21 +260,21 @@ const datasetSchema = {
       <p class="label">Portfolio Analytics</p>
       <h2 class="text-xl md:text-2xl font-bold mb-3">Cross-Asset Intelligence</h2>
       <p class="mb-4 text-sm" style="color: var(--text-secondary);">Add or remove tickers below. All cross-asset widgets update instantly.</p>
-      <div class="mb-6"><AppErrorBoundary client:load><TickerManager client:load /></AppErrorBoundary></div>
+      <div class="mb-6"><AppErrorBoundary client:visible><TickerManager client:visible /></AppErrorBoundary></div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><EfficientFrontier client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><RollingCorrelationHeatmap client:load /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><CorrelationNetwork client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><BetaMatrix client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><RealizedVolRanking client:load /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><RiskReturnBubble client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><HrpAllocation client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><ComponentVaR client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><SectorRotation client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><StressTestPanel client:load /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><MomentumScanner client:load /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><BlackLitterman client:load /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><MultiDrawdown client:load /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><EfficientFrontier client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><RollingCorrelationHeatmap client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><CorrelationNetwork client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><BetaMatrix client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><RealizedVolRanking client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><RiskReturnBubble client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><HrpAllocation client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><ComponentVaR client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><SectorRotation client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><StressTestPanel client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><MomentumScanner client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><BlackLitterman client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><MultiDrawdown client:visible /></AppErrorBoundary></div>
       </div>
     </section>
 
@@ -283,10 +283,10 @@ const datasetSchema = {
       <p class="label">Econometrics</p>
       <h2 class="text-xl md:text-2xl font-bold mb-4">Advanced Cross-Asset Analytics</h2>
       <div class="grid grid-cols-1 gap-4">
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><CointegrationScanner client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><PairsTradingSignal client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><CopulaMatrix client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><TailDependenceMatrix client:load /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><CointegrationScanner client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><PairsTradingSignal client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><CopulaMatrix client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><TailDependenceMatrix client:visible /></AppErrorBoundary></div>
       </div>
     </section>
 
@@ -295,11 +295,11 @@ const datasetSchema = {
       <p class="label">Macroeconomic</p>
       <h2 class="text-xl md:text-2xl font-bold mb-4">Rates & Economic Indicators</h2>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><YieldCurveChart client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><ForwardRateCurve client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><GlobalStressGauge client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><CurrencyMatrix client:load /></AppErrorBoundary></div>
-        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><FredSparklines client:load /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><YieldCurveChart client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><ForwardRateCurve client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><GlobalStressGauge client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><CurrencyMatrix client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border lg:col-span-2" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><FredSparklines client:visible /></AppErrorBoundary></div>
       </div>
     </section>
 
@@ -308,16 +308,16 @@ const datasetSchema = {
       <p class="label">Geophysical</p>
       <h2 class="text-xl md:text-2xl font-bold mb-4">Global Signals</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><EarthquakeHistogram client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><SolarWindPanel client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><SpaceWeatherConsole client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><WeatherStrip client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><KpHistorySparkline client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><SwpcForecast client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><AuroraVisibility client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><SpaceWeatherAlerts client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><SolarCycle client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><ProtonFlux client:load /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><EarthquakeHistogram client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><SolarWindPanel client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><SpaceWeatherConsole client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><WeatherStrip client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><KpHistorySparkline client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><SwpcForecast client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><AuroraVisibility client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><SpaceWeatherAlerts client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><SolarCycle client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><ProtonFlux client:visible /></AppErrorBoundary></div>
       </div>
     </section>
 
@@ -326,12 +326,12 @@ const datasetSchema = {
       <p class="label">Crypto Markets</p>
       <h2 class="text-xl md:text-2xl font-bold mb-4">Digital Asset Monitor</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><CryptoDominancePie client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><FundingRateHeatmap client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><TreemapWidget client:load /></AppErrorBoundary></div>
-        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:load><MempoolFeeGauge client:load /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><CryptoDominancePie client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><FundingRateHeatmap client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><TreemapWidget client:visible /></AppErrorBoundary></div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);"><AppErrorBoundary client:visible><MempoolFeeGauge client:visible /></AppErrorBoundary></div>
       </div>
-      <div class="mt-4"><AppErrorBoundary client:load><DataPanels client:load /></AppErrorBoundary></div>
+      <div class="mt-4"><AppErrorBoundary client:visible><DataPanels client:visible /></AppErrorBoundary></div>
     </section>
 
   </main>

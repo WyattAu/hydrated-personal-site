@@ -169,7 +169,7 @@ export default function CorrelationNetwork() {
     if (!canvas || positions.length === 0) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     if (canvas.width !== rect.width * dpr) {
       canvas.width = rect.width * dpr;

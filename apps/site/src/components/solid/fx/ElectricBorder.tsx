@@ -546,7 +546,7 @@ const ElectricBorder = (props: ElectricBorderProps) => {
       const canvasWidth = width + MARGIN * 2
       const canvasHeight = height + MARGIN * 2
       const ratio = Math.min(
-        window.devicePixelRatio || 1,
+        Math.min(window.devicePixelRatio || 1, 2),
         2,
         Math.sqrt(PIXEL_BUDGET / (canvasWidth * canvasHeight)),
       )

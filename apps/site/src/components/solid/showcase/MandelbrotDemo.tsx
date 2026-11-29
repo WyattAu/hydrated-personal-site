@@ -23,7 +23,7 @@ export default function MandelbrotDemo() {
   function render() {
     if (!canvasRef || !wasmMod) return;
     const canvasId = canvasRef.id;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvasRef.getBoundingClientRect();
     const w = Math.floor(rect.width);
     const h = 300;

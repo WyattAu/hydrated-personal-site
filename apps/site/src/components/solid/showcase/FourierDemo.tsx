@@ -46,7 +46,7 @@ export default function FourierDemo() {
   // canvas.width = w * dpr and passed bare CSS w to WASM, whose
   // canvas.set_width(w) call wiped the DPR scaling (blurry output).
   function sizeCanvas(canvas: HTMLCanvasElement): { w: number; h: number } {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     const cssW = Math.max(1, Math.floor(rect.width));
     canvas.width = Math.floor(cssW * dpr);

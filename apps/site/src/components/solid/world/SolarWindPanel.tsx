@@ -82,7 +82,7 @@ export default function SolarWindPanel() {
     const canvas = canvasRef;
     const g = gauges();
     if (!canvas || !g) return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = canvas.clientWidth;
     canvas.width = w * dpr;
     canvas.height = H * dpr;
