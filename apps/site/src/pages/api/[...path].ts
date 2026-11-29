@@ -846,12 +846,12 @@ async function withEdgeCache(
 function edgeCache(): Cache {
   return (caches as unknown as { default: Cache }).default;
 }
-
 function J(data: unknown, status = 200, origin?: string | null, cache?: string): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json',
+      'X-Api-Version': '1.0',
       'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',

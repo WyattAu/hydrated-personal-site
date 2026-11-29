@@ -8,6 +8,8 @@ export default defineConfig({
   output: 'static',
   site: 'https://wyattau.com',
   adapter: cloudflare(),
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  devToolbar: { enabled: false },
   integrations: [
     solid(),
     sitemap({
