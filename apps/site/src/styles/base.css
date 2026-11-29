@@ -637,3 +637,11 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: no-preference) {
   .chapter-band img { object-position: 50% 55%; }
 }
+
+/* FCR-04: skip layout+paint for below-fold sections until scrolled near.
+   contain-intrinsic-size keeps scrollbars stable while contents are
+   skipped. Applied only to self-contained late sections on long pages. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
