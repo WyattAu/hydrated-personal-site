@@ -729,6 +729,21 @@ export default function WorldMap() {
   onMount(async () => {
     if (!mapRef) return;
 
+    const nearView = (): Promise<void> =>
+      new Promise((resolve) => {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io.disconnect();
+              resolve();
+            }
+          },
+          { rootMargin: '400px' },
+        );
+        io.observe(mapRef!);
+      });
+    await nearView();
+
     try {
       const L = await import('leaflet');
 

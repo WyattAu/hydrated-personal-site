@@ -30,13 +30,16 @@ const { src, alt = '', label, title, description, ratio = '16 / 7', minH = 460 }
   class="relative w-full overflow-clip"
   style={`aspect-ratio: ${ratio}; min-height: ${minH}px;`}
 >
-  <img
-    src={src}
-    alt={alt}
-    class="absolute inset-0 w-full h-full object-cover"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <picture>
+    <source srcset={src.replace('.webp', '.avif')} type="image/avif" />
+    <img
+      src={src}
+      alt={alt}
+      class="absolute inset-0 w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </picture>
   <div
     class="absolute inset-0"
     style="background: linear-gradient(to top, var(--bg-primary) 0%, transparent 55%);"

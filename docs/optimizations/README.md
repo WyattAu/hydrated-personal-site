@@ -24,18 +24,24 @@ with the commit hash when shipped.
 | dist total | 14 MB | |
 | Fonts | none self-hosted | Fraunces falls back to Georgia until/if loaded |
 
-## Priority order (top 10)
+## Priority order (top 10) — status 2026-11-29
 
-1. HYD-01 convert /world quant widget grid to client:visible
-2. NET-01 add Cache-Control to the four uncached API routes
-3. IMG-01 recompress home hero pair (917 KB + 429 KB)
-4. HYD-02 audit remaining 200 client:load islands (fold position)
-5. NET-02 fix /api/arxiv-papers no-store
-6. IMG-02 AVIF variants for photo heroes
-7. MEM-01 canvas DPR cap on the starfield + world canvases
-8. NET-03 Cloudflare edge caching for GET /api/* with s-maxage
-9. HYD-03 defer Leaflet (146 KB) until map scrolled into view
-10. API-01 server-side cache for /api/stock-chart upstream
+1. HYD-01 world quant grid -> visible · DONE 420c47e (12 widgets)
+2. NET-01 Cache-Control on polled routes · DONE 420c47e
+3. IMG-01 home hero pair recompress · DONE 420c47e (917->133KB, 429->79KB)
+4. HYD-02 island audit · DONE (world) 7cc8a96+994e4c2: world 15 eager /
+   122 deferred; prod 79 files/562KB -> 20/338KB. Remaining pages
+   (index 12, etf 13, ml 13, seo 9) still open.
+5. NET-02 arxiv no-store · CLOSED (error-path only; live = public 300s)
+6. IMG-02 AVIF hero variants · DONE 7cc8a96+this commit (15 avifs,
+   1801->939KB, PhotoHero <picture>)
+7. MEM-01 canvas DPR cap · DONE 7cc8a96 (8 components, cap 2)
+8. NET-03 edge caching · DONE this commit (caches.default in the
+   Pages fn; x-edge-cache: HIT verified on kp-1m/kp-index/ticker)
+9. HYD-03 Leaflet deferral · DONE this commit (IntersectionObserver
+   gate, rootMargin 400px — desktop unchanged, mobile defers)
+10. API-01 stock-chart upstream cache · DONE this round (was already
+    setCache 5-min; edge cache added)
 
 ## Files
 

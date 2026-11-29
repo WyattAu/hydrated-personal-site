@@ -195,7 +195,7 @@ const infrastructureTools = [
     <!-- Infrastructure -->
     <section class="py-16 px-6 md:px-12 lg:px-24 pb-24 border-t" style="border-color: var(--border);">
       <p class="label mb-8">Infrastructure</p>
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_1fr_260px] gap-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
         {infrastructureTools.map((group) => (
           <div class="">
             <h3 class="font-mono text-xs font-bold uppercase tracking-wider mb-4 pb-2 border-b" style="color: var(--accent); border-color: var(--border);">{group.category}</h3>
@@ -217,19 +217,6 @@ const infrastructureTools = [
             </div>
           </div>
         ))}
-        <aside>
-          <p class="text-sm mb-4" style="color: var(--text-secondary);">
-            The workbench behind this list: boards get repaired, not
-            replaced. Full photo set: <a href="/photography" class="hover:underline" style="color: var(--accent);">photography</a>.
-          </p>
-          <img
-            src="/images/photo-hardware-square.webp"
-            alt="Hand holding memory modules over an open laptop motherboard"
-            loading="lazy"
-            class="w-full border"
-            style="border-color: var(--border); aspect-ratio: 1 / 1; object-fit: cover;"
-          />
-        </aside>
       </div>
     </section>
   </main>

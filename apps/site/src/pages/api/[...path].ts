@@ -144,6 +144,7 @@ export const GET: APIRoute = async (ctx) => {
     });
 
   if (path === 'crypto-ticker') {
+    return withEdgeCache(url, async () => {
     const c = getCached('ct');
     if (c) return J(c);
     // Multi-tier: OKX → Bybit → stale cache. Binance and CoinGecko are
@@ -165,6 +166,7 @@ export const GET: APIRoute = async (ctx) => {
       return J(data, 200, origin, 'public, max-age=10, s-maxage=15, stale-while-revalidate=30');
     }
     return J(getCached('ct') || { error: 'unavailable' });
+    });
   }
   if (path === 'fear-greed') {
     const c = getCached('fg');
@@ -266,6 +268,7 @@ export const GET: APIRoute = async (ctx) => {
   }
 
   if (path === 'kp-index') {
+    return withEdgeCache(url, async () => {
     const c = getCached('kp');
     if (c) return J(c);
     const d = await safeFetch(
@@ -278,8 +281,10 @@ export const GET: APIRoute = async (ctx) => {
       return J(validated, 200, origin, 'public, max-age=300, s-maxage=600, stale-while-revalidate=3600');
     }
     return J(getCached('kp') || { error: 'unavailable' });
+    });
   }
   if (path === 'kp-1m') {
+    return withEdgeCache(url, async () => {
     // 1-minute planetary Kp (NOAA's only remaining high-cadence geomagnetic
     // feed after the solar-wind plasma/mag family retirement). Payload is
     // bounded server-side: current reading + last 24h at 5-min resolution.
@@ -301,6 +306,7 @@ export const GET: APIRoute = async (ctx) => {
       return J(out, 200, origin, 'public, max-age=60, s-maxage=120, stale-while-revalidate=600');
     }
     return J(getCached('kp1m') || { error: 'unavailable' });
+    });
   }
   if (path === 'space-launches') {
     const c = getCached('sl');
@@ -464,6 +470,7 @@ export const GET: APIRoute = async (ctx) => {
   }
 
   if (path === 'stock-chart') {
+    return withEdgeCache(url, async () => {
     const sym = url.searchParams.get('symbol');
     const rng = url.searchParams.get('range') || '1d';
     const iv = url.searchParams.get('interval') || '5m';
@@ -483,6 +490,7 @@ export const GET: APIRoute = async (ctx) => {
     } catch {
       return J(getCached(ck) || { error: 'unavailable' });
     }
+    });
   }
 
   if (path === 'stock-quote') {
@@ -799,6 +807,44 @@ export const POST: APIRoute = async ({ request }) => {
 function auditLog(_method: string, _path: string, _status: number, _durationMs: number) {
   if (typeof console !== 'undefined') {
   }
+}
+
+/**
+ * Edge cache for polled GET routes: Cloudflare does not cache JSON by
+ * default (cf-cache-status: DYNAMIC), so the function uses the Cache
+ * API directly. Cache key is origin-less (shared across all visitors).
+ * Only responses carrying s-maxage are stored.
+ */
+async function withEdgeCache(
+  key: URL,
+  compute: () => Promise<Response>,
+): Promise<Response> {
+  const ckey = new Request(key.toString(), { method: 'GET' });
+  try {
+    const hit = await edgeCache().match(ckey);
+    if (hit) {
+      const r = new Response(hit.body, hit);
+      r.headers.set('X-Edge-Cache', 'HIT');
+      return r;
+    }
+  } catch {
+    /* cache unavailable: fall through to compute */
+  }
+  const res = await compute();
+  const cc = res.headers.get('Cache-Control') || '';
+  if (res.status === 200 && cc.includes('s-maxage')) {
+    try {
+      await edgeCache().put(ckey, res.clone());
+      res.headers.set('X-Edge-Cache', 'MISS');
+    } catch {
+      /* put failures are non-fatal */
+    }
+  }
+  return res;
+}
+
+function edgeCache(): Cache {
+  return (caches as unknown as { default: Cache }).default;
 }
 
 function J(data: unknown, status = 200, origin?: string | null, cache?: string): Response {
