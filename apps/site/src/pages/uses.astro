@@ -160,27 +160,11 @@ const infrastructureTools = [
     <main id="main-content" class="pt-32">
     <!-- Header -->
     <section class="py-16 px-6 md:px-12 lg:px-24">
-      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_340px] gap-10 items-center">
-        <div>
-          <p class="label mb-6">Uses</p>
-          <h1 class="text-3xl md:text-5xl font-bold mb-4">Uses</h1>
-          <p class="text-lg" style="color: var(--text-secondary); max-width: 640px;">
-            Tools and software I use daily for development, infrastructure, and productivity.
-          </p>
-        </div>
-        <figure>
-          <img
-            src="/images/photo-hardware.webp"
-            alt="Hand holding memory modules over an open laptop motherboard during repair"
-            loading="lazy"
-            class="w-full border"
-            style="border-color: var(--border); aspect-ratio: 3 / 4; object-fit: cover;"
-          />
-          <figcaption class="font-mono text-[10px] mt-2" style="color: var(--text-secondary);">
-            Board repair: memory modules over the motherboard
-          </figcaption>
-        </figure>
-      </div>
+      <p class="label mb-6">Uses</p>
+      <h1 class="text-3xl md:text-5xl font-bold mb-4">Uses</h1>
+      <p class="text-lg" style="color: var(--text-secondary); max-width: 640px;">
+        Tools and software I use daily for development, infrastructure, and productivity.
+      </p>
     </section>
 
     <!-- Development Tools -->
@@ -214,7 +198,7 @@ const infrastructureTools = [
     <!-- Infrastructure -->
     <section class="py-16 px-6 md:px-12 lg:px-24 border-t" style="border-color: var(--border);">
       <p class="label mb-8">Infrastructure</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_1fr_260px] gap-12">
         {infrastructureTools.map((group) => (
           <div class="">
             <h3 class="font-mono text-xs font-bold uppercase tracking-wider mb-4 pb-2 border-b" style="color: var(--accent); border-color: var(--border);">{group.category}</h3>
@@ -236,42 +220,34 @@ const infrastructureTools = [
             </div>
           </div>
         ))}
+        <aside>
+          <p class="text-sm mb-4" style="color: var(--text-secondary);">
+            The workbench behind this list: boards get repaired, not
+            replaced.
+          </p>
+          <img
+            src="/images/photo-hardware-square.webp"
+            alt="Hand holding memory modules over an open laptop motherboard"
+            loading="lazy"
+            class="w-full border"
+            style="border-color: var(--border); aspect-ratio: 1 / 1; object-fit: cover;"
+          />
+        </aside>
       </div>
     </section>
 
-    <!-- Closing triptych: fog series -->
-    <section class="px-6 md:px-12 lg:px-24 pb-24">
-      <div class="grid grid-cols-3 gap-4">
-        <figure>
-          <img
-            src="/images/photo-fog-crossing.webp"
-            alt="Empty zebra crossing on a foggy street at night"
-            loading="lazy"
-            class="w-full border"
-            style="border-color: var(--border); aspect-ratio: 3 / 4; object-fit: cover;"
-          />
-        </figure>
-        <figure>
-          <img
-            src="/images/photo-fog-bus.webp"
-            alt="Bus approaching through night fog"
-            loading="lazy"
-            class="w-full border"
-            style="border-color: var(--border); aspect-ratio: 3 / 4; object-fit: cover;"
-          />
-        </figure>
-        <figure>
-          <img
-            src="/images/photo-fog-autumn.webp"
-            alt="Street lamps and wet autumn leaves in fog"
-            loading="lazy"
-            class="w-full border"
-            style="border-color: var(--border); aspect-ratio: 3 / 4; object-fit: cover;"
-          />
-        </figure>
-      </div>
-      <p class="font-mono text-[10px] mt-2" style="color: var(--text-secondary);">
-        Fog on the night walks. All photography on this site is my own:
+    <!-- Closing chapter band: fog, full-bleed -->
+    <section class="chapter-band" aria-hidden="true">
+      <img
+        src="/images/photo-fog-band.webp"
+        alt=""
+        loading="lazy"
+      />
+    </section>
+
+    <section class="pb-24">
+      <p class="font-mono text-[10px] px-6 md:px-12 lg:px-24 pt-3" style="color: var(--text-secondary);">
+        Street fog after midnight. All photography on this site is my own:
         <a href="/photography" class="hover:underline" style="color: var(--accent);">the full set</a>.
       </p>
     </section>
