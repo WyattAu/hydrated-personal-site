@@ -120,6 +120,19 @@ const rgba = (rgb: Rgb, alpha: number) =>
 let colorContext: CanvasRenderingContext2D | null = null
 
 const toRgb = (color: string): Rgb => {
+  // CSS var() references are invisible to canvas fillStyle (it silently
+  // keeps the previous value = black). Resolve them through the DOM first.
+  if (color.startsWith('var(')) {
+    // SSR prerender: no DOM (and no canvas draw happens server-side).
+    if (typeof document === 'undefined') return WHITE
+    const probe = document.createElement('span')
+    probe.style.color = color
+    probe.style.display = 'none'
+    document.body.appendChild(probe)
+    const resolved = getComputedStyle(probe).color
+    probe.remove()
+    if (resolved) color = resolved
+  }
   colorContext = colorContext ?? document.createElement('canvas').getContext('2d')
   if (!colorContext) return WHITE
   colorContext.fillStyle = '#000000'
@@ -252,8 +265,14 @@ const StarBorder = (props: StarBorderProps) => {
   // refreshed by an effect, which also covers upstream's wake-on-render effect.
   const buildSettings = (): Settings => {
     const lightColor = props.color ?? palette().light
+    const activeTheme =
+      typeof document !== 'undefined'
+        ? (document.documentElement.getAttribute('data-theme') ?? '')
+        : ''
     return {
-      light: (props.theme ?? 'dark') === 'light',
+      // SSR default: the light-surface star tuning engages on client
+      // hydration once data-theme is readable.
+      light: ['light', 'arctic-dawn'].includes(activeTheme),
       color: lightColor,
       trailColor: props.trailColor ?? lightColor,
       duration: Math.max(0.3, props.duration ?? 4),
@@ -528,7 +547,8 @@ const StarBorder = (props: StarBorderProps) => {
       last = now
       state.time += dt
 
-      const key = `${s.color}|${s.trailColor}`
+      const themeTag = document.documentElement.getAttribute('data-theme') ?? ''
+      const key = `${s.color}|${s.trailColor}|${themeTag}`
       if (key !== colors.key) {
         colors.key = key
         colors.head = toRgb(s.color)

@@ -251,7 +251,7 @@ const employment = [
       </div>
       </StarBorder>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="glass-card">
           <p class="section-label">SVI VOL SURFACE</p>
           <p class="text-sm mb-4" style="color: var(--text-secondary);">Quasi-explicit SVI calibration from live Deribit option chains. Computed in WASM.</p>
@@ -262,7 +262,7 @@ const employment = [
           <p class="text-sm mb-4" style="color: var(--text-secondary);">Three strategies. Fitted per window. Net of slippage and commission. No look-ahead.</p>
           <PortfolioBacktest client:visible />
         </div>
-        <div class="glass-card md:col-span-2 lg:col-span-3">
+        <div class="glass-card md:col-span-2">
           <p class="section-label">FOURIER SERIES, TIME VS FREQUENCY</p>
           <p class="text-sm mb-4" style="color: var(--text-secondary);">Partial sums S_N(t) converge to the target waveform while the magnitude spectrum |c_n| traces a continuous analytic envelope. Drag the harmonic count and watch Gibbs overshoot persist at discontinuities.</p>
           <FourierDemo client:visible />
