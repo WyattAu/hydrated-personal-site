@@ -94,6 +94,21 @@ jobs:
           path: reports/
           retention-days: 7
 
+  exif:
+    name: EXIF privacy gate (IMG-10)
+    runs-on: ubuntu-latest
+    needs: [format]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pillow
+        run: pip install pillow
+      - name: Assert all shipped images are metadata-free
+        run: python3 scripts/check-exif.py
+
   wasm:
     name: Build WASM Widgets
     runs-on: ubuntu-latest

@@ -46,7 +46,12 @@ space correctly, the ticker's late appearance is the remaining
 shift source (TickerBar renders nothing until data arrives —
 reserve a min-height slot to avoid the shift when it appears).
 
-## FCR-09 · prefers-reduced-motion full coverage · MED/S
+## FCR-09 · prefers-reduced-motion full coverage · DONE (verified 2026-11-29)
+Audit result: CSS-level animations covered (animations.css + base.css
+reduce blocks), and EVERY fx component with a rAF loop carries its own
+prefers-reduced-motion guard (grep-verified: zero rAF components
+without the check). No gaps found.
+## FCR-09-historical · prefers-reduced-motion full coverage · MED/S
 Evidence: the design floor requires it; audit every animation
 (DecryptedText, StarField, amoebic-morph, theme transitions) for a
 reduce fallback.

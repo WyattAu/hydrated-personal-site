@@ -46,7 +46,13 @@ Yahoo via the proxy only — same-origin, so no preconnect needed;
 audit any direct third-party fetches left in components
 (`grep -r 'https://' src/components/solid | grep fetch`).
 
-## NET-08 · stale-while-revalidate on the SW shell · MED/S
+## NET-08 · stale-while-revalidate on the SW shell · CLOSED (rejected)
+Status 2026-11-29: the current network-first HTML strategy is
+CORRECT for a frequently-deployed site — serving stale HTML instantly
+would put visitors one build behind (and the stale-WASM incident
+proved that failure mode). Verified: cache-fallback + offline page
+already in place.
+## NET-08-historical · stale-while-revalidate on the SW shell · MED/S
 Evidence: `public/sw.js` uses cache-first for STATIC_ASSETS; add
 stale-while-revalidate for navigations so repeat visits render
 instantly from cache while the new build warms in the background.

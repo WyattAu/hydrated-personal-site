@@ -55,7 +55,10 @@ Evidence: static assets on Pages get default caching; add explicit
 assets via a `_headers` file, and long-but-not-immutable for
 `/images/*` (filenames are semantic, not hashed).
 
-## IMG-10 · EXIF-strip verification in CI · LOW/S
+## IMG-10 · EXIF-strip verification in CI · DONE this commit
+scripts/check-exif.py + ci.yml `exif` job (155 images verified
+metadata-free on first run).
+## IMG-10-historical · EXIF-strip verification in CI · LOW/S
 Evidence: EXIF stripping is manual PIL today; add a CI check that
 asserts `getexif()` is empty for every shipped image (privacy gate,
 not a perf one, but cheap).
