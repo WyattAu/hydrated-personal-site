@@ -66,9 +66,32 @@ function cssTheme(): Record<string, string> {
     typeof document !== 'undefined'
       ? (document.documentElement.getAttribute('data-theme') ?? '')
       : '';
+  // Full built-in plychart palettes (plycore ChartTheme): the engine's
+  // draw reads bg/text/text_muted/grid/accent — partial JSON made
+  // draw_close_axis_labels crash on undefined fields (blank canvases).
   themeCache = ['light', 'arctic-dawn'].includes(active)
-    ? { bg: '#ffffff', accent: '#c8a23c' }
-    : { bg: '#0a0a0a', accent: '#c8a23c' };
+    ? {
+        bg: '#ffffff',
+        text: '#1a1a1a',
+        text_muted: '#999999',
+        grid: '#e0e0e0',
+        up: '#22c55e',
+        down: '#ef4444',
+        accent: '#c8a23c',
+        volume: '#cccccc',
+        crosshair: '#999999',
+      }
+    : {
+        bg: '#0a0a0a',
+        text: '#e0e0e0',
+        text_muted: '#666666',
+        grid: '#1a1a1a',
+        up: '#4ade80',
+        down: '#f87171',
+        accent: '#c8a23c',
+        volume: '#333333',
+        crosshair: '#555555',
+      };
   themeCacheAt = now;
   return themeCache;
 }
@@ -83,7 +106,7 @@ function buildThemeJson(canvasId: string, currentThemeArg: string): string {
   // The panel background must be fixed upstream in the plychart
   // crate; pass-through ('' -> engine dark palette) is the only
   // currently-working mode, hence the dark panels on light theme.
-  if (!currentThemeArg && !labels) return currentThemeArg;
+  // Always inject: the full palette makes theme-less callers theme-aware.
   const base = currentThemeArg ? (JSON.parse(currentThemeArg) as Record<string, unknown>) : {};
   return JSON.stringify({ ...cssTheme(), ...base, ...(labels ?? {}) });
 }

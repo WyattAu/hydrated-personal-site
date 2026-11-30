@@ -29,7 +29,7 @@
   --canvas-grid: rgba(148, 163, 184, 0.1);
   --bg-hover: #141d30;
 
-  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-display: Georgia, 'Times New Roman', serif;
   --glass-bg: rgba(16, 24, 40, 0.72);
   --glass-border: rgba(201, 168, 108, 0.12);
   --positive: #34d399;
@@ -50,7 +50,7 @@
   --glass-border: rgba(122, 162, 247, 0.14);
   --positive: #9ece6a;
   --negative: #f7768e;
-  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-display: Georgia, 'Times New Roman', serif;
 
   --amoeba-primary: #7aa2f7;
   --amoeba-secondary: #9ece6a;
@@ -81,7 +81,7 @@
   --glass-border: rgba(0, 85, 238, 0.14);
   --positive: #059669;
   --negative: #dc2626;
-  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-display: Georgia, 'Times New Roman', serif;
 
   --amoeba-primary: #0055ee;
   --amoeba-secondary: #06b6d4;
@@ -112,7 +112,7 @@
   --glass-border: rgba(240, 136, 62, 0.14);
   --positive: #3fb950;
   --negative: #f85149;
-  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-display: Georgia, 'Times New Roman', serif;
 
   --amoeba-primary: #f0883e;
   --amoeba-secondary: #f85149;
@@ -143,7 +143,7 @@
   --glass-border: rgba(0, 131, 143, 0.14);
   --positive: #1e6b33;
   --negative: #c62828;
-  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-display: Georgia, 'Times New Roman', serif;
 
   --amoeba-primary: #00838f;
   --amoeba-secondary: #2e7d32;

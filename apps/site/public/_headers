@@ -1,12 +1,28 @@
-/*
-  X-Content-Type-Options: nosniff
-  X-Frame-Options: DENY
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Strict-Transport-Security: max-age=63072000; includeSubDomains
-
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/data/snapshots/*
-  Cache-Control: public, max-age=31536000, immutable
+# IMG-04: hero preload hints — Cloudflare Early Hints forwards these
+# as 103 responses when the origin model includes them.
+/uses
+  Link: </images/hero-board.avif>; rel=preload; as=image; imagesrcset="/images/hero-board-800w.avif 800w, /images/hero-board.avif 2000w"; imagesizes="100vw"
+/world
+  Link: </images/hero-surf.avif>; rel=preload; as=image; imagesrcset="/images/hero-surf-800w.avif 800w, /images/hero-surf.avif 2000w"; imagesizes="100vw"
+/projects
+  Link: </images/hero-fog-drive.avif>; rel=preload; as=image
+/etf
+  Link: </images/hero-bay-boats.avif>; rel=preload; as=image; imagesrcset="/images/hero-bay-boats-800w.avif 800w, /images/hero-bay-boats.avif 2000w"; imagesizes="100vw"
+/ml
+  Link: </images/hero-facade.avif>; rel=preload; as=image
+/seo
+  Link: </images/hero-dune-path.avif>; rel=preload; as=image; imagesrcset="/images/hero-dune-path-800w.avif 800w, /images/hero-dune-path.avif 2000w"; imagesizes="100vw"
+/data
+  Link: </images/hero-islands.avif>; rel=preload; as=image; imagesrcset="/images/hero-islands-800w.avif 800w, /images/hero-islands.avif 2000w"; imagesizes="100vw"
+/explorer
+  Link: </images/hero-valley.avif>; rel=preload; as=image
+/dossier
+  Link: </images/photo-hk-storm.webp>; rel=preload; as=image
+/insights
+  Link: </images/hero-library.avif>; rel=preload; as=image
+/showcase
+  Link: </images/hero-sculptures.avif>; rel=preload; as=image
+/guestbook
+  Link: </images/hero-table.avif>; rel=preload; as=image
+/docs
+  Link: </images/hero-st-pancras.avif>; rel=preload; as=image
