@@ -38,3 +38,35 @@ jobs:
           else
             echo "no new snapshot this quarter"
           fi
+
+  perf-report:
+    name: Quarterly performance report (MEAS-11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: snapshot
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Bun
+        run: |
+          curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.11"
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+
+      - name: Install Playwright chromium
+        run: cd apps/site && bun install --frozen-lockfile && bunx playwright install chromium --with-deps
+
+      - name: Run perf audit against prod
+        run: |
+          cd apps/site && bun run perf:audit --report ../../docs/optimizations/reports/$(date +%Y)-Q$(($(date +%-m)-1)/3+1).json
+
+      - name: Commit report if changed
+        run: |
+          if [ -n "$(git status --porcelain docs/optimizations/reports)" ]; then
+            git config user.name "estate-agent"
+            git config user.email "wyatt_au@protonmail.com"
+            git add docs/optimizations/reports
+            git commit -m "perf: quarterly performance report $(date +%Y)-Q$(($(date +%-m)-1)/3+1)"
+            git push
+          else
+            echo "no perf changes this quarter"
+          fi

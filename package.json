@@ -17,7 +17,9 @@
     "format": "biome check --write .",
     "setup": "scripts/install-hooks.sh",
     "prepare": "scripts/install-hooks.sh",
-    "perf:audit": "bun scripts/perf-audit.mjs"
+    "perf:audit": "bun scripts/perf-audit.mjs",
+    "perf:dist": "bun scripts/check-dist-size.mjs",
+    "test:world-perf": "NODE_PATH=./node_modules/.bun/node_modules bun ./node_modules/.bun/node_modules/@playwright/test/cli.js test tests/e2e/world-perf.spec.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

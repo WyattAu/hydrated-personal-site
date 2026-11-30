@@ -9,7 +9,10 @@
  */
 import { chromium } from '../node_modules/.bun/node_modules/playwright/index.mjs';
 
-const BASE = process.argv[2] || 'https://wyattau.com';
+const args = process.argv.slice(2);
+const reportIdx = args.indexOf('--report');
+const reportPath = reportIdx >= 0 ? args[reportIdx + 1] : undefined;
+const BASE = args.find((a) => a.startsWith('http')) || 'https://wyattau.com';
 
 // budgets: KB of JS at load, KB of images at load
 const BUDGETS = {
@@ -64,4 +67,11 @@ console.table(rows.map((r) => ({
   budget: r.budget, status: r.bad ? 'VIOLATION' : 'ok',
 })));
 console.log(violations ? `${violations} violation(s)` : 'all budgets pass');
+if (reportPath) {
+  const { writeFileSync, mkdirSync } = await import('node:fs');
+  const dir = reportPath.split('/').slice(0, -1).join('/');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(reportPath, JSON.stringify({ generatedAt: new Date().toISOString(), base: BASE, violations, pages: rows }, null, 2));
+  console.log('report written:', reportPath);
+}
 process.exit(violations ? 1 : 0);
