@@ -1,4 +1,4 @@
 {
- "date": "2026-11-26",
- "alerts": "\n- robots.txt: Cloudflare managed injection active (ai-train=no) \u2014 AI Crawl Control toggle still OFF\n- robots.txt: managed AI-bot Disallow blocks present"
+ "date": "2026-11-30",
+ "alerts": "\n- robots.txt: Cloudflare managed injection active (ai-train=no) \u2014 AI Crawl Control toggle still OFF\n- robots.txt: managed AI-bot Disallow blocks present\n- fx drift: checked=9 drifted=3 no-upstream-found=1"
 }

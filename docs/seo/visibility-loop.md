@@ -28,3 +28,13 @@ drift. Alerts append here; clean runs stay quiet. Run manually:
 
 - checked=9 drifted=0 no-upstream-found=0
 - feeds stale: none
+
+## Run 2026-11-30
+
+**Alerts:**
+- robots.txt: Cloudflare managed injection active (ai-train=no) — AI Crawl Control toggle still OFF
+- robots.txt: managed AI-bot Disallow blocks present
+- fx drift: checked=9 drifted=3 no-upstream-found=1
+
+- checked=9 drifted=3 no-upstream-found=1
+- feeds stale: none
