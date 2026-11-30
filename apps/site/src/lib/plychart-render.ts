@@ -49,31 +49,26 @@ export function setChartLabels(
   });
 }
 
-/** Read a CSS custom property off the document element (theme-aware). */
-function cssVar(name: string, fallback: string): string {
-  if (typeof window === 'undefined') return fallback;
-  try {
-    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return v || fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 let themeCache: Record<string, string> | null = null;
 let themeCacheAt = 0;
 
-/** Theme colors from the active site theme, cached for 5s. */
+/** Theme colors for the plychart engine, cached for 5s.
+ *  FCR-11: the engine selects one of its three BUILT-IN palettes by
+ *  matching known color values (bg #ffffff -> light, #0a0a0a -> dark,
+ *  #0c0c0c -> midnight; unrecognized -> dark). The site's own theme
+ *  tokens never match, so translate: light site themes select the
+ *  light palette, dark site themes select the dark palette (which is
+ *  also gold-accented, matching the site identity). */
 function cssTheme(): Record<string, string> {
   const now = Date.now();
   if (themeCache && now - themeCacheAt < 5000) return themeCache;
-  themeCache = {
-    bg: cssVar('--bg-primary', '#0a0a0a'),
-    text: cssVar('--text-primary', '#e0e0e0'),
-    text_muted: cssVar('--text-secondary', '#666666'),
-    grid: cssVar('--border', '#1a1a1a'),
-    accent: cssVar('--accent', '#00e5ff'),
-  };
+  const active =
+    typeof document !== 'undefined'
+      ? (document.documentElement.getAttribute('data-theme') ?? '')
+      : '';
+  themeCache = ['light', 'arctic-dawn'].includes(active)
+    ? { bg: '#ffffff', accent: '#c8a23c' }
+    : { bg: '#0a0a0a', accent: '#c8a23c' };
   themeCacheAt = now;
   return themeCache;
 }
@@ -82,6 +77,12 @@ function cssTheme(): Record<string, string> {
  *  any registered labels. Empty-string themes become theme-aware. */
 function buildThemeJson(canvasId: string, currentThemeArg: string): string {
   const labels = chartLabels.get(canvasId);
+  // FCR-11 evidence (2026-11-30): injecting a live-theme JSON here
+  // BREAKS update_line/update_heatmap draws (blank canvases) — the
+  // vendored engine does not honor a theme arg on those commands.
+  // The panel background must be fixed upstream in the plychart
+  // crate; pass-through ('' -> engine dark palette) is the only
+  // currently-working mode, hence the dark panels on light theme.
   if (!currentThemeArg && !labels) return currentThemeArg;
   const base = currentThemeArg ? (JSON.parse(currentThemeArg) as Record<string, unknown>) : {};
   return JSON.stringify({ ...cssTheme(), ...base, ...(labels ?? {}) });
