@@ -61,7 +61,16 @@ Evidence: no analytics/fonts from third parties today (privacy + a
 perf win already banked); keep it that way — any future addition
 goes through this file first.
 
-## FCR-11 · plychart chart panels: theme-aware canvas background · NEW 2026-11-29 · MED/M
+## FCR-11 · plychart chart panels: theme-aware canvas background · UPDATED 2026-11-30 · MED/M
+New evidence 2026-11-30: injecting a COMPLETE built-in palette JSON
+({bg,text,text_muted,grid,up,down,accent,volume,crosshair} for
+update_line) into renderPlychart's theme arg produces BLANK canvases
+— the wasm command accepts the arg (signature
+update_line(canvas_id, data_json, theme_json) -> parse_theme) but
+the draw fails downstream with a non-dark theme. The '' passthrough
+(engine dark palette) renders correctly and is the deployed stable
+state. Upstream fix required in crates/plychart/src/canvas.rs draw
+path (honor parsed theme through multiline/heatmap draws).
 Evidence: the plychart engine fills chart panels with its own dark
 palette (#0a0e17-family) regardless of theme — in LIGHT theme the
 home quant cards (SVI surface, walk-forward backtest, weights
