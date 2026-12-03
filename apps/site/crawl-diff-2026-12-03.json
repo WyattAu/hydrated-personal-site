@@ -1,0 +1,32 @@
+{
+  "baseline_pages": 74,
+  "target_pages": 79,
+  "added": [
+    {
+      "url": "https://wyattau.com/fast",
+      "change": "Added"
+    },
+    {
+      "url": "https://wyattau.com/docs#undefined",
+      "change": "Added"
+    },
+    {
+      "url": "https://wyattau.com/fast#main-content",
+      "change": "Added"
+    },
+    {
+      "url": "https://wyattau.com/docs",
+      "change": "Added"
+    },
+    {
+      "url": "https://wyattau.com/docs#main-content",
+      "change": "Added"
+    }
+  ],
+  "removed": [],
+  "status_changes": [],
+  "title_changes": [],
+  "content_changes": [],
+  "size_changes": [],
+  "cwv_changes": []
+}
