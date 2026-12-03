@@ -50,3 +50,14 @@ QA'd before landing (wrangler supports --branch).
 ## BUILD-10 · image pipeline as build step · MED/M
 Evidence: (= IMG-13) sharp-based script in CI; keeps public/images
 source-of-truth small and generated outputs build-time.
+
+## BUILD-11 · stale cache-generation dirs in dist · NEW 2026-12-03 · LOW/M
+Evidence (perf:bundle): dist ships wasm/, wasm-v2/, wasm-v3/,
+wasm-v4/ — three superseded cache-busting generations at ~318KB each
+(~950KB dead weight). The service worker activates the newest
+generation and deletes old caches, so only ONE previous generation
+needs to survive the transition window; v2/v3 are past it.
+Fix: keep current + last generation in the build output (sync script
+or a prune step in build-gated.sh), delete older ones. Careful: a
+client mid-transition on an old SW still requests its generation —
+keep exactly one back.
