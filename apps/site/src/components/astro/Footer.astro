@@ -7,6 +7,13 @@ const external = [
   { label: 'Email', href: 'mailto:wyatt_au@protonmail.com' },
 ];
 
+const notes = [
+  { label: 'AP Guides', href: 'https://ap.wyattau.com' },
+  { label: 'Physics', href: 'https://physics.wyattau.com' },
+  { label: 'Networking', href: 'https://networking.wyattau.com' },
+  { label: 'Mathematics', href: 'https://mathematics.wyattau.com' },
+];
+
 const pages = [
   { label: 'Projects', href: '/projects' },
   { label: 'Dossier', href: '/dossier' },
@@ -50,6 +57,12 @@ const pages = [
     </div>
     <div class="flex flex-wrap gap-x-5 gap-y-2 mt-8 pt-6 border-t" style="border-color: var(--border);">
       {pages.map((link) => (
+        <a href={link.href} class="text-xs hover:underline" style="color: var(--text-secondary);">
+          {link.label}
+        </a>
+      ))}
+      <span class="text-xs font-mono" style="color: var(--accent);">Notes:</span>
+      {notes.map((link) => (
         <a href={link.href} class="text-xs hover:underline" style="color: var(--text-secondary);">
           {link.label}
         </a>
