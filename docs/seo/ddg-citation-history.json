@@ -1,0 +1,51 @@
+{
+  "fmt": "estate.data",
+  "ver": 1,
+  "kind": "wyatt.seo.ddg-citations",
+  "updated_at": "2026-12-04T22:28:58.827Z",
+  "data": {
+    "entries": [
+      {
+        "capturedAt": "2026-12-04",
+        "queries": [
+          {
+            "query": "wyatt au",
+            "capturedAt": "2026-12-04",
+            "top10Domains": [],
+            "estateSurfaces": []
+          },
+          {
+            "query": "wyatt au backend engineer",
+            "capturedAt": "2026-12-04",
+            "top10Domains": [],
+            "estateSurfaces": []
+          },
+          {
+            "query": "QuestHive founder",
+            "capturedAt": "2026-12-04",
+            "top10Domains": [],
+            "estateSurfaces": []
+          },
+          {
+            "query": "AP physics study guide",
+            "capturedAt": "2026-12-04",
+            "top10Domains": [],
+            "estateSurfaces": []
+          },
+          {
+            "query": "computer networks layers explained",
+            "capturedAt": "2026-12-04",
+            "top10Domains": [],
+            "estateSurfaces": []
+          },
+          {
+            "query": "G1 geomagnetic storm report",
+            "capturedAt": "2026-12-04",
+            "top10Domains": [],
+            "estateSurfaces": []
+          }
+        ]
+      }
+    ]
+  }
+}
