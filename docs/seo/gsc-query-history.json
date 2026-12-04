@@ -1,0 +1,32 @@
+{
+  "fmt": "estate.data",
+  "ver": 1,
+  "kind": "wyatt.seo.gsc-queries",
+  "updated_at": "2026-12-04T23:12:49.073Z",
+  "data": {
+    "entries": [
+      {
+        "capturedAt": "2026-12-04",
+        "days": 28,
+        "totalImpressions": 2,
+        "totalClicks": 0,
+        "matches": [
+          {
+            "query": "lc physics specification",
+            "clicks": 0,
+            "impressions": 1,
+            "position": 67,
+            "overlap": 1
+          },
+          {
+            "query": "lc chemistry notes",
+            "clicks": 0,
+            "impressions": 1,
+            "position": 87,
+            "overlap": 1
+          }
+        ]
+      }
+    ]
+  }
+}
