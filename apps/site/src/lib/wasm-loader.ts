@@ -27,7 +27,9 @@ export async function getWasmMod(): Promise<any> {
     const _w = `/wasm/hydrated_widgets.js?${WASM_VERSION}`;
     wasmPromise = import(_w)
       .then(async (mod) => {
-        await mod.default();
+        // Versioned wasm path — see plychart-loader (clawdius-adjacent
+        // fix: unversioned fetch served stale wasm across deploys).
+        await mod.default(`/wasm/hydrated_widgets_bg.wasm?${WASM_VERSION}`);
         return mod;
       })
       .catch((err) => {

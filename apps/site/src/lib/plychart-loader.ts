@@ -28,7 +28,11 @@ export async function getPlychart() {
     modPromise = (async () => {
       const _p = `/wasm/plychart.js?v=${PLYCHART_VERSION}`;
       const mod = await import(/* @vite-ignore */ _p);
-      await mod.default();
+      // Versioned wasm path: without this, the glue fetches
+      // plychart_bg.wasm UNVERSIONED (query dropped by URL resolution),
+      // so Cloudflare's .wasm cache served stale binaries after deploys
+      // and widgets only worked after a hard refresh (FCR-11-adjacent).
+      await mod.default(`/wasm/plychart_bg.wasm?v=${PLYCHART_VERSION}`);
       return mod;
     })().catch((err) => {
       modPromise = null; // allow retry (transient network, not a hard disable)
