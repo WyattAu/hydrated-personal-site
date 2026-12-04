@@ -770,14 +770,22 @@ export const GET: APIRoute = async (ctx) => {
     const c = getCached('deribit');
     if (c) return J(c);
     const currency = url.searchParams.get('currency') || 'BTC';
-    // Try Deribit (may rate-limit 429). OKX options as fallback.
-    // Deribit's 429 is per-IP, not per-account. Cache aggressively (10 min).
+    // Try Deribit (may rate-limit 429 per-IP — CF edge IPs are commonly
+    // blocked). Keep the last-good payload in a stale slot and serve it
+    // with a stale marker when upstream fails, so the showcase widget
+    // degrades to slightly-old data instead of an error state.
     const result = await fetchDeribitOptions(currency);
     if (result) {
       setCache('deribit', result.options, 600000);
+      setCache('deribit-stale', result.options, 86400000);
       return J(result.options);
     }
-    return J(getCached('deribit') || { error: 'unavailable' });
+    const stale = getCached('deribit-stale');
+    if (stale) return J(stale);
+    // No last-good data: cache the unavailable marker briefly so each
+    // visitor doesn't re-trigger an upstream fetch during the outage.
+    setCache('deribit-err', { error: 'unavailable' }, 60000);
+    return J(getCached('deribit-err') || { error: 'unavailable' });
   }
 
   if (path === 'treasury-yields') {

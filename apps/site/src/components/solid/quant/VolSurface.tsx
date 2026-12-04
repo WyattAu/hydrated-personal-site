@@ -105,7 +105,10 @@ export default function VolSurface() {
         fitted: out.slices[0].curve.map((c) => Math.round(c[1] * 10000) / 100),
       });
     } catch (e) {
-      console.error('[VolSurface]', e);
+      // Data-availability degradation (upstream blocks datacenter fetches
+      // intermittently) — warn, not error: the widget's error state is
+      // the correct UX, console.error noise on the landing page is not.
+      console.warn('[VolSurface]', e);
       // Fall back to sample data so the landing page always renders —
       // but DISCLOSE it inline instead of passing it off as live.
       setChartMetaState(canvasId(), {
