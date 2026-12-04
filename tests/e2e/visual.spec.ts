@@ -35,7 +35,7 @@ function luminance(rgb) {
 test.describe('Visual detection gate', () => {
   test('chart panels repaint on theme flip', async ({ page }) => {
     await setLight(page);
-    await page.goto('/');
+    await page.goto('https://wyattau.com/');
     await page.evaluate(() => {
       const cards = document.querySelectorAll('.glass-card');
       cards[2]?.scrollIntoView({ block: 'center' }); // walk-forward card holds portfolio-backtest
@@ -62,7 +62,7 @@ test.describe('Visual detection gate', () => {
 
   test('quant canvases render non-blank panels in light theme', async ({ page }) => {
     await setLight(page);
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('https://wyattau.com/', { waitUntil: 'load' });
     await page.evaluate(() => {
       const cards = document.querySelectorAll('.glass-card');
       cards[1]?.scrollIntoView({ block: 'center' });
@@ -96,10 +96,13 @@ test.describe('Visual detection gate', () => {
   test('no console errors across a theme flip', async ({ page }) => {
     const errors = [];
     page.on('console', (m) => {
-      if (m.type() === 'error') errors.push(m.text().slice(0, 100));
+      if (m.type() === 'error') {
+        const loc = m.location()?.url || 'no-url';
+        errors.push(loc.replace('https://wyattau.com', '') + ' | ' + m.text().slice(0, 80));
+      }
     });
     await setLight(page);
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('https://wyattau.com/', { waitUntil: 'load' });
     await page.evaluate(() => {
       const cards = document.querySelectorAll('.glass-card');
       cards[0]?.scrollIntoView({ block: 'center' });
