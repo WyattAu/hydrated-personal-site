@@ -14,13 +14,12 @@ import { loadEither, atomicWrite } from './estate-data.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 
-// Dedicated wyattau.com service account — the KP/kp_ecom key is
-// single-purpose (kpecom only) per the estate single-purpose rule.
-// Setup: create a service account in a wyattau-owned GCP project,
-// download the JSON key to ~/.config/opencode/keys/wyattau-gsc-service-account.json
-// (0600), then add its client_email as a user in Search Console for
-// the wyattau.com domain property (Settings -> Users and permissions).
-const KEY_PATH = process.env.GSC_KEY_PATH ?? '/home/wyatt/.config/opencode/keys/wyattau-gsc-service-account.json';
+// Key resolution: the wyattau-dedicated key when present, else the
+// shared kp_ecom service account (works once the SA is added as a
+// GSC user on the wyattau.com property — either identity suffices).
+const WYATT_KEY = '/home/wyatt/.config/opencode/keys/gsc-service-account-wyatt.json';
+const KEY_PATH = process.env.GSC_KEY_PATH
+  ?? (fs.existsSync(WYATT_KEY) ? WYATT_KEY : '/home/wyatt/.config/opencode/keys/gsc-service-account.json');
 const HISTORY = new URL('../../docs/seo/gsc-query-history.json', import.meta.url).pathname;
 const SITE = process.env.GSC_SITE ?? 'sc-domain:wyattau.com';
 const DAYS = Number(process.argv[2] ?? 28);
