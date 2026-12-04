@@ -485,11 +485,14 @@ const StarBorder = (props: StarBorderProps) => {
         ctx.lineWidth = s.thickness + 2 * s.glow
         ctx.strokeStyle = rgba(colors.head, ring)
         ctx.beginPath()
+        // Outset the ring by one thickness so it orbits just OUTSIDE the
+        // widget border (previously inset: the ring crossed the widget
+        // interior — user-reported "orbiting into the widget").
         ctx.roundRect(
-          0,
-          0,
-          Math.max(1, state.width - s.thickness),
-          Math.max(1, state.height - s.thickness),
+          -s.thickness,
+          -s.thickness,
+          Math.max(1, state.width + s.thickness * 2),
+          Math.max(1, state.height + s.thickness * 2),
           Math.max(0, shape.r),
         )
         ctx.stroke()
