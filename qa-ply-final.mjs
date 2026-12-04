@@ -1,0 +1,13 @@
+import { chromium } from './node_modules/.bun/node_modules/playwright/index.mjs';
+const b = await chromium.launch();
+const pg = await b.newPage({ viewport: { width: 1440, height: 1300 } });
+await pg.goto('https://wyattau.com/', { waitUntil: 'load' });
+await pg.waitForTimeout(1500);
+await pg.evaluate(() => document.querySelectorAll('.glass-card')[1]?.scrollIntoView({ block: 'center' }));
+await pg.waitForTimeout(9000);
+await pg.screenshot({ path: '/tmp/opencode/qa20-light.png' });
+await pg.evaluate(() => { localStorage.setItem('theme', 'midnight-navy'); document.documentElement.setAttribute('data-theme', 'midnight-navy'); window.dispatchEvent(new CustomEvent('theme-changed')); });
+await pg.waitForTimeout(3000);
+await pg.screenshot({ path: '/tmp/opencode/qa20-dark.png' });
+await b.close();
+console.log('done');
