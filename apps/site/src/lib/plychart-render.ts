@@ -519,9 +519,14 @@ function onThemeChange(render: () => void): void {
   themeRerenders.add(render);
   if (!themeListener) {
     themeListener = () => {
+      // Invalidate the palette cache FIRST: otherwise the first
+      // post-flip re-render replays the pre-flip palette for up to 5s.
+      themeCache = null;
+      themeCacheAt = 0;
       for (const fn of themeRerenders) fn();
     };
-    document.addEventListener('theme-changed', themeListener);
+    // The ThemeToggle dispatches on window — document listeners never see it.
+    window.addEventListener('theme-changed', themeListener);
   }
 }
 
