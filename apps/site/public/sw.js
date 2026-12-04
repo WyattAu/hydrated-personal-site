@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'hydrated-v3.3.0';
+const CACHE_VERSION = 'hydrated-v3.4.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -38,16 +38,36 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  // Network-first for HTML: always serve fresh content when online.
+  // Navigations: stale-while-revalidate (NET-08). A cached page renders
+  // INSTANTLY on repeat visits while the network refresh happens in the
+  // background. Safe because every asset URL is content-addressed or
+  // build-versioned — a cached page can only reference assets from its
+  // own build (the 2026-11-20 stale-WASM incident cannot recur). First
+  // visits and offline fallbacks still come from the network.
   if (request.mode === 'navigate' || request.destination === 'document') {
+    const refresh = fetch(request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
+        return response;
+      })
+      .catch(() => undefined);
+
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
-          return response;
+      caches
+        .match(request)
+        .then((cached) => {
+          if (cached) {
+            refresh.then((fresh) => {
+              if (fresh && fresh.ok && fresh.url === request.url) {
+                caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, fresh.clone()));
+              }
+            });
+            return cached;
+          }
+          return refresh.then((fresh) => fresh || caches.match('/offline/'));
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('/offline/'))),
+        .catch(() => caches.match('/offline/')),
     );
     return;
   }
@@ -57,6 +77,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/_astro/') ||
     url.pathname.startsWith('/wasm/') ||
     url.pathname.startsWith('/images/') ||
+    url.pathname.startsWith('/fonts/') ||
     url.pathname.startsWith('/og-images/') ||
     request.destination === 'style' ||
     request.destination === 'script' ||
