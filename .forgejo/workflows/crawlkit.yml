@@ -28,7 +28,7 @@ concurrency:
 jobs:
   crawl:
     name: Crawlkit Site Audit
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

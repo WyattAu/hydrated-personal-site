@@ -23,7 +23,7 @@ permissions:
 jobs:
   validate:
     name: Validate
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     if: ${{ !inputs.skip_tests }}
     timeout-minutes: 15
     steps:
@@ -52,7 +52,7 @@ jobs:
 
   build-wasm:
     name: Build WASM
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -89,7 +89,7 @@ jobs:
 
   build-site:
     name: Build Site
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [build-wasm]
     timeout-minutes: 10
     steps:
@@ -125,7 +125,7 @@ jobs:
   # deploy on a successful typecheck of the worker package.
   verify-worker:
     name: Verify Worker types
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -142,7 +142,7 @@ jobs:
 
   e2e:
     name: Playwright E2E
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [build-wasm, build-site, verify-worker]
     if: ${{ !inputs.skip_tests }}
     timeout-minutes: 25
@@ -173,7 +173,7 @@ jobs:
 
   deploy-pages:
     name: Deploy to Cloudflare Pages
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [build-site, verify-worker]
     # Continue-on-error so missing Cloudflare secrets (CF_API_TOKEN,
     # CF_ACCOUNT_ID) do not fail the entire workflow. Configure the
@@ -196,7 +196,7 @@ jobs:
 
   deploy-worker:
     name: Deploy Cloudflare Worker
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [verify-worker]
     # Continue-on-error: see deploy-pages above.
     continue-on-error: true
@@ -217,7 +217,7 @@ jobs:
 
   deploy-netlify:
     name: Deploy to Netlify
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [build-site]
     continue-on-error: true
     steps:
@@ -239,7 +239,7 @@ jobs:
 
   deploy-github:
     name: Deploy GitHub Pages mirror
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [build-site]
     # Mirrors the static build to WyattAu/hydrated-site (GitHub Pages,
     # branch mode: gh-pages). Every page carries rel=canonical pointing at
@@ -270,7 +270,7 @@ jobs:
 
   smoke-test:
     name: Post-Deploy Smoke Test
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [deploy-pages, deploy-worker]
     # Runs even if deploy was skipped/failed (continue-on-error).
     if: ${{ always() }}

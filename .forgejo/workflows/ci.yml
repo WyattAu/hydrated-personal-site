@@ -23,7 +23,7 @@ jobs:
   # runtime mismatch entirely.
   format:
     name: Biome Format & Lint
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
 
   typecheck:
     name: TypeScript Type Check
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -70,7 +70,7 @@ jobs:
 
   unit:
     name: Unit Tests (Vitest)
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [format, typecheck]
     timeout-minutes: 10
     steps:
@@ -96,7 +96,7 @@ jobs:
 
   exif:
     name: EXIF privacy gate (IMG-10)
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [format]
     timeout-minutes: 5
     steps:
@@ -111,7 +111,7 @@ jobs:
 
   wasm:
     name: Build WASM Widgets
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [unit]
     timeout-minutes: 15
     steps:
@@ -171,7 +171,7 @@ jobs:
 
   site:
     name: Build Astro Site
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [unit]
     timeout-minutes: 10
     steps:
@@ -197,7 +197,7 @@ jobs:
 
   e2e:
     name: Playwright E2E
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [wasm, site]
     timeout-minutes: 25
     steps:
@@ -227,7 +227,7 @@ jobs:
 
   lighthouse:
     name: Lighthouse CI
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     needs: [e2e]
     timeout-minutes: 15
     continue-on-error: true
@@ -251,7 +251,7 @@ jobs:
 
   npm-audit:
     name: Bun Dependency Audit
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 5
     continue-on-error: true
     steps:
@@ -268,7 +268,7 @@ jobs:
 
   cargo-audit:
     name: Cargo Audit
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 10
     continue-on-error: true
     steps:

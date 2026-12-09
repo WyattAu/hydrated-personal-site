@@ -13,7 +13,7 @@ concurrency:
 jobs:
   snapshot:
     name: Snapshot ETF database
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +41,7 @@ jobs:
 
   perf-report:
     name: Quarterly performance report (MEAS-11)
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 15
     needs: snapshot
     steps:

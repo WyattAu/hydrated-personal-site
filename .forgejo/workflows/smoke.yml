@@ -16,7 +16,7 @@ on:
 
 jobs:
   hello:
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 2
     steps:
       - run: echo "smoke ok"

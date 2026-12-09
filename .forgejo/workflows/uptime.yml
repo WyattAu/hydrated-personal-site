@@ -10,7 +10,7 @@ on:
 jobs:
   probe:
     name: HTTP Probe
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 5
     strategy:
       fail-fast: false
@@ -45,7 +45,7 @@ jobs:
 
   static:
     name: Static Asset Check
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 5
     strategy:
       fail-fast: false
@@ -74,7 +74,7 @@ jobs:
 
   api-health:
     name: API Endpoint Health
-    runs-on: ubuntu-latest
+    runs-on: hosting01-ci
     timeout-minutes: 5
     strategy:
       fail-fast: false
