@@ -5,8 +5,6 @@ export {
   handleFearGreed,
   handleArxivPapers,
   handleKpIndex,
-  handleSwpcPlasma,
-  handleSwpcMag,
   handleAurora,
   handleAuroraHistory,
   scheduledAuroraSnapshot,
