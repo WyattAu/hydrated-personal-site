@@ -49,6 +49,7 @@ const PAGE_NAMES: Record<string, string> = {
   guestbook: 'Guestbook',
   uses: 'Uses',
   showcase: 'Showcase',
+  network: 'Site Network',
 };
 const pathSegment = Astro.url.pathname.split('/').filter(Boolean)[0] ?? '';
 const pageName = PAGE_NAMES[pathSegment];

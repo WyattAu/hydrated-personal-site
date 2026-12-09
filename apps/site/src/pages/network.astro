@@ -1,0 +1,145 @@
+---
+import Footer from '../components/astro/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { networkData } from '../lib/network-data';
+
+const { docSites, featuredCrates, contentGroups, crateGroups, generated } = networkData;
+const contentCount = contentGroups.reduce((n, g) => n + g.sites.length, 0);
+const crateCount = crateGroups.reduce((n, g) => n + g.sites.length, 0);
+
+const networkFaq = [
+  {
+    q: 'What is the WyattAu network?',
+    a: `The collection of websites operated by Wyatt Au: ${contentCount} writing and study sites, ${crateCount} Rust crate documentation pages under *.wyattau.com, and ${docSites.length} full documentation sites, plus the notes hub at wyattsnotes.wyattau.com.`,
+  },
+  {
+    q: 'Where is the machine-readable index of all network sites?',
+    a: 'Every site ships an llms.txt at its root, and the hub page at https://wyattsnotes.wyattau.com/hub/ carries the full estate table.',
+  },
+];
+---
+
+<BaseLayout
+  lastModified={generated}
+  title="Site Network, Wyatt Au"
+  description={`The WyattAu network: ${contentCount} writing and study sites, ${crateCount} Rust crate pages, and ${docSites.length} documentation sites under wyattau.com.`}
+  faq={networkFaq}
+>
+  <main id="main-content" class="pt-14">
+    <!-- Intro -->
+    <section class="py-24 px-6 md:px-12 lg:px-24">
+      <div class="max-w-3xl">
+        <p class="section-label">Network</p>
+        <h1 class="text-2xl md:text-3xl font-bold mb-6">Every site in the estate, one page.</h1>
+        <p class="mb-4" style="color: var(--text-secondary);">
+          Wyatt Au operates a network of {contentCount} writing and study sites, documentation for
+          {crateCount} open-source Rust crates, and {docSites.length} full documentation sites, all under
+          the wyattau.com domain. This page is the complete directory, generated from the estate registry.
+        </p>
+        <p class="code-text" style="color: var(--text-secondary);">
+          Machine-readable: <a href="https://wyattsnotes.wyattau.com/hub/" class="hover:underline" style="color: var(--accent);">estate hub</a>
+          // llms.txt on every site // generated ${generated}
+        </p>
+      </div>
+    </section>
+
+    <!-- Documentation sites -->
+    <section class="py-24 px-6 md:px-12 lg:px-24 border-t" style="border-color: var(--border);">
+      <p class="section-label">Documentation</p>
+      <h2 class="text-2xl md:text-3xl font-bold mb-8">Full documentation sites.</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {docSites.map((d) => (
+          <a
+            href={d.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="amoebic-morph block p-6 border"
+            style="border-color: var(--border); background: var(--bg-card); text-decoration: none;"
+          >
+            <h3 class="font-mono text-sm font-bold mb-2" style="color: var(--text-primary);">{d.name}</h3>
+            <p class="text-sm" style="color: var(--text-secondary);">{d.desc}</p>
+            <p class="code-text mt-3" style="color: var(--accent);">{new URL(d.url).hostname.replace('.wyattau.com', '')}.wyattau.com/docs</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Featured crates -->
+    <section class="py-24 px-6 md:px-12 lg:px-24 border-t" style="border-color: var(--border);">
+      <p class="section-label">Open source</p>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Rust crates.</h2>
+      <p class="mb-8 text-sm" style="color: var(--text-secondary);">
+        {crateCount} crates carry documentation pages under *.wyattau.com. A few of the most used:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 max-w-4xl">
+        {featuredCrates.map((c) => (
+          <a
+            href={c.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block p-4 border"
+            style="border-color: var(--border); background: var(--bg-card); text-decoration: none;"
+          >
+            <h3 class="font-mono text-sm font-bold mb-1" style="color: var(--accent);">{c.name}</h3>
+            <p class="text-xs" style="color: var(--text-secondary);">{c.desc}</p>
+          </a>
+        ))}
+      </div>
+      <div class="border p-5 max-w-4xl" style="border-color: var(--border); background: var(--bg-card);">
+        <p class="section-label" style="margin-bottom: 0.75rem;">Full crate index</p>
+        {crateGroups.map((g) => (
+          <div class="mb-4 last:mb-0">
+            <p class="font-mono text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--accent);">{g.label}</p>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+              {g.sites.map((s, i) => (
+                <>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" class="hover:underline font-mono" style="color: var(--text-primary);">{s.name}</a>{i < g.sites.length - 1 ? ' · ' : ''}
+                </>
+              ))}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Content sites -->
+    <section class="py-24 px-6 md:px-12 lg:px-24 border-t" style="border-color: var(--border);">
+      <p class="section-label">Writing</p>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Study and reference sites.</h2>
+      <p class="mb-8 text-sm" style="color: var(--text-secondary);">
+        {contentCount} sites for exams, languages, programming and systems reference. The notes hub lives at
+        <a href="https://wyattsnotes.wyattau.com/" class="hover:underline" style="color: var(--accent);">wyattsnotes.wyattau.com</a>.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 max-w-6xl">
+        {contentGroups.map((g) => (
+          <div>
+            <p class="font-mono text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--accent);">{g.label}</p>
+            <ul class="space-y-1.5">
+              {g.sites.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" class="text-sm hover:underline" style="color: var(--text-secondary);">
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Agents note -->
+    <section class="py-16 px-6 md:px-12 lg:px-24 border-t" style="border-color: var(--border);">
+      <div class="max-w-3xl">
+        <p class="section-label">For agents</p>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          Every site in this directory serves <span class="font-mono">/llms.txt</span> at its root, and the
+          <a href="https://wyattsnotes.wyattau.com/hub/" class="hover:underline" style="color: var(--accent);">estate hub</a>
+          carries the full cross-linked table. Zone-wide security headers and HTTPS are enforced at the edge.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
