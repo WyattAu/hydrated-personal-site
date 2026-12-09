@@ -54,6 +54,15 @@ drift check.
 
 ## Sustainment
 
+- **Deploy path (proven 2026-12-09)**: the Forgejo `deploy.yml` has NO
+  Cloudflare secrets (repo secrets list is empty) and `continue-on-error`
+  on both deploy jobs, so green CI there does NOT mean the site shipped.
+  The real deploy is local: from `apps/site`, run the validation ladder,
+  then `CLOUDFLARE_API_TOKEN=$(cat ~/.config/opencode/keys/cloudflare-api-token)
+  CLOUDFLARE_ACCOUNT_ID=26966ba2f4b3a12cb750cd615c8d0bcf bunx wrangler@3 pages deploy`
+  (config in `apps/site/wrangler.jsonc`, project `hydrated-site`). Verify
+  prod after: the last auto-deploy before this was Dec 4 — never assume
+  push-to-main deployed anything.
 - **Patching SLA**: critical advisory (RustSec/npm) -> patched within
   7 days; high within 30. The monthly ci.yml schedule runs both audits;
   the audit step fails on critical.
