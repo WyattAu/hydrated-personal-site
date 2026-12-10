@@ -141,7 +141,7 @@ const webPageSchema = {
   description: description,
   url: canonical,
   inLanguage: 'en-GB',
-  ...(lastModified ? { dateModified: lastModified } : {}),
+  ...(lastModified ? { datePublished: lastModified, dateModified: lastModified } : {}),
 };
 ---
 
@@ -175,6 +175,7 @@ const webPageSchema = {
         title: title,
         description: description,
         image: `${siteUrl}${ogImage}`,
+        site: '@_WyattAu_',
         creator: '@_WyattAu_',
       }}
     />
@@ -252,7 +253,7 @@ const webPageSchema = {
     >
       {BUILD_ID}
     </div>
-    <script is:inline src="/webmcp.js"></script>
+    <script is:inline src="/webmcp.js" defer></script>
   
     <!-- First-party error beacon: crash telemetry without third-party
          scripts. Capped at 2 sends per page load; same-origin only. -->

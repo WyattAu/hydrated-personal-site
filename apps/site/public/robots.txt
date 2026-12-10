@@ -17,5 +17,6 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /api/
+Disallow: /offline/
 
 Sitemap: https://wyattau.com/sitemap-index.xml
