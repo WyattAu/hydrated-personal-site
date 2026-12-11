@@ -6,8 +6,11 @@ import EtfApp from '../components/solid/EtfApp';
 import ThemeToggle from '../components/solid/ThemeToggle';
 import EtfDrawdownChart from '../components/solid/quant/EtfDrawdownChart';
 import EtfFactorExposure from '../components/solid/quant/EtfFactorExposure';
+import EtfKellySize from '../components/solid/quant/EtfKellySize';
 import EtfMonteCarlo from '../components/solid/quant/EtfMonteCarlo';
 import EtfOverlapMatrix from '../components/solid/quant/EtfOverlapMatrix';
+import EtfPairsSignal from '../components/solid/quant/EtfPairsSignal';
+import EtfRegimeCard from '../components/solid/quant/EtfRegimeCard';
 import EtfRiskRatios from '../components/solid/quant/EtfRiskRatios';
 import EtfRiskReturnScatter from '../components/solid/quant/EtfRiskReturnScatter';
 import EtfRollingFactor from '../components/solid/quant/EtfRollingFactor';
@@ -144,6 +147,24 @@ import '../styles/base.css';
           <p class="section-label mb-2">Rolling Factor Betas</p>
           <AppErrorBoundary client:load>
             <EtfRollingFactor client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Market Regime</p>
+          <AppErrorBoundary client:load>
+            <EtfRegimeCard client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Pairs Signal vs SPY</p>
+          <AppErrorBoundary client:load>
+            <EtfPairsSignal client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Kelly Position Sizing</p>
+          <AppErrorBoundary client:load>
+            <EtfKellySize client:visible />
           </AppErrorBoundary>
         </div>
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
