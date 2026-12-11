@@ -10,6 +10,7 @@ import EtfMonteCarlo from '../components/solid/quant/EtfMonteCarlo';
 import EtfOverlapMatrix from '../components/solid/quant/EtfOverlapMatrix';
 import EtfRiskRatios from '../components/solid/quant/EtfRiskRatios';
 import EtfRiskReturnScatter from '../components/solid/quant/EtfRiskReturnScatter';
+import EtfRollingFactor from '../components/solid/quant/EtfRollingFactor';
 import EtfSectorRadar from '../components/solid/quant/EtfSectorRadar';
 import EtfVaR from '../components/solid/quant/EtfVaR';
 import WasmEmbed from '../components/wasm/WasmEmbed.astro';
@@ -137,6 +138,12 @@ import '../styles/base.css';
           <p class="section-label mb-2">Risk Ratios</p>
           <AppErrorBoundary client:load>
             <EtfRiskRatios client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Rolling Factor Betas</p>
+          <AppErrorBoundary client:load>
+            <EtfRollingFactor client:visible />
           </AppErrorBoundary>
         </div>
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
