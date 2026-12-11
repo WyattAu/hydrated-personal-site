@@ -1,16 +1,17 @@
 ---
 import Footer from '../components/astro/Footer.astro';
+import PhotoHero from '../components/astro/PhotoHero.astro';
 import AppErrorBoundary from '../components/solid/ErrorBoundary';
 import EtfApp from '../components/solid/EtfApp';
 import ThemeToggle from '../components/solid/ThemeToggle';
 import EtfDrawdownChart from '../components/solid/quant/EtfDrawdownChart';
+import EtfFactorExposure from '../components/solid/quant/EtfFactorExposure';
 import EtfMonteCarlo from '../components/solid/quant/EtfMonteCarlo';
 import EtfRiskReturnScatter from '../components/solid/quant/EtfRiskReturnScatter';
 import EtfSectorRadar from '../components/solid/quant/EtfSectorRadar';
 import EtfVaR from '../components/solid/quant/EtfVaR';
 import WasmEmbed from '../components/wasm/WasmEmbed.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PhotoHero from '../components/astro/PhotoHero.astro';
 import '../styles/base.css';
 ---
 
@@ -116,6 +117,12 @@ import '../styles/base.css';
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
           <AppErrorBoundary client:load>
             <EtfDrawdownChart client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Factor Exposure (FF 3-factor)</p>
+          <AppErrorBoundary client:load>
+            <EtfFactorExposure client:visible />
           </AppErrorBoundary>
         </div>
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
