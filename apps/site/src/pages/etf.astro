@@ -7,6 +7,7 @@ import ThemeToggle from '../components/solid/ThemeToggle';
 import EtfDrawdownChart from '../components/solid/quant/EtfDrawdownChart';
 import EtfFactorExposure from '../components/solid/quant/EtfFactorExposure';
 import EtfMonteCarlo from '../components/solid/quant/EtfMonteCarlo';
+import EtfOverlapMatrix from '../components/solid/quant/EtfOverlapMatrix';
 import EtfRiskReturnScatter from '../components/solid/quant/EtfRiskReturnScatter';
 import EtfSectorRadar from '../components/solid/quant/EtfSectorRadar';
 import EtfVaR from '../components/solid/quant/EtfVaR';
@@ -123,6 +124,12 @@ import '../styles/base.css';
           <p class="section-label mb-2">Factor Exposure (FF 3-factor)</p>
           <AppErrorBoundary client:load>
             <EtfFactorExposure client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Holdings Overlap</p>
+          <AppErrorBoundary client:load>
+            <EtfOverlapMatrix client:visible />
           </AppErrorBoundary>
         </div>
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
