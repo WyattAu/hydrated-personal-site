@@ -75,7 +75,8 @@ export default function EtfMomentum() {
 
   function draw() {
     const canvas = canvasRef;
-    if (!canvas || !data()) return;
+    const d = data();
+    if (!canvas || !d) return;
     const rect = canvas.getBoundingClientRect();
     const w = rect.width;
     const h = 260;
@@ -85,14 +86,14 @@ export default function EtfMomentum() {
     const cW = w - pad.left - pad.right;
     const cH = h - pad.top - pad.bottom;
 
-    const mom = data().momentum;
+    const mom = d.momentum;
     const finite = mom.filter((v) => isFinite(v));
     const hi = Math.max(...finite, 0);
     const lo = Math.min(...finite, 0);
     const x = (i: number) => pad.left + (i / (mom.length - 1 || 1)) * cW;
     const y = (v: number) => pad.top + cH - ((v - lo) / (hi - lo || 1)) * cH;
 
-    drawGrid(ctx, w, h, pad, theme);
+    drawGrid(ctx, w, h, theme, pad);
 
     // zero line
     ctx.strokeStyle = theme.primary;

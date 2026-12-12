@@ -40,7 +40,7 @@ export default function EtfOmegaCurve() {
       if (!res.ok) throw new Error(`API ${res.status}`);
       const json = await res.json();
       const closes = (json.chart?.result?.[0]?.indicators?.quote?.[0]?.close ?? []).filter(
-        (c): c is number => c != null,
+        (c: number | null): c is number => c != null,
       );
       if (closes.length < 100) throw new Error('insufficient data');
       const rets: number[] = [];
