@@ -16,6 +16,7 @@ import EtfRiskRatios from '../components/solid/quant/EtfRiskRatios';
 import EtfRiskReturnScatter from '../components/solid/quant/EtfRiskReturnScatter';
 import EtfRollingFactor from '../components/solid/quant/EtfRollingFactor';
 import EtfSectorRadar from '../components/solid/quant/EtfSectorRadar';
+import EtfStressTest from '../components/solid/quant/EtfStressTest';
 import EtfStyleBox from '../components/solid/quant/EtfStyleBox';
 import EtfTailRisk from '../components/solid/quant/EtfTailRisk';
 import EtfVaR from '../components/solid/quant/EtfVaR';
@@ -186,6 +187,12 @@ import '../styles/base.css';
           <p class="section-label mb-2">Kelly Position Sizing</p>
           <AppErrorBoundary client:load>
             <EtfKellySize client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Stress Scenarios</p>
+          <AppErrorBoundary client:load>
+            <EtfStressTest client:visible />
           </AppErrorBoundary>
         </div>
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
