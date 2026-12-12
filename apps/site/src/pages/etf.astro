@@ -8,6 +8,7 @@ import EtfDrawdownChart from '../components/solid/quant/EtfDrawdownChart';
 import EtfFactorExposure from '../components/solid/quant/EtfFactorExposure';
 import EtfKellySize from '../components/solid/quant/EtfKellySize';
 import EtfMonteCarlo from '../components/solid/quant/EtfMonteCarlo';
+import EtfOmegaCurve from '../components/solid/quant/EtfOmegaCurve';
 import EtfOverlapMatrix from '../components/solid/quant/EtfOverlapMatrix';
 import EtfPairsSignal from '../components/solid/quant/EtfPairsSignal';
 import EtfRegimeCard from '../components/solid/quant/EtfRegimeCard';
@@ -15,6 +16,8 @@ import EtfRiskRatios from '../components/solid/quant/EtfRiskRatios';
 import EtfRiskReturnScatter from '../components/solid/quant/EtfRiskReturnScatter';
 import EtfRollingFactor from '../components/solid/quant/EtfRollingFactor';
 import EtfSectorRadar from '../components/solid/quant/EtfSectorRadar';
+import EtfStyleBox from '../components/solid/quant/EtfStyleBox';
+import EtfTailRisk from '../components/solid/quant/EtfTailRisk';
 import EtfVaR from '../components/solid/quant/EtfVaR';
 import WasmEmbed from '../components/wasm/WasmEmbed.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -147,6 +150,24 @@ import '../styles/base.css';
           <p class="section-label mb-2">Rolling Factor Betas</p>
           <AppErrorBoundary client:load>
             <EtfRollingFactor client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Style Box</p>
+          <AppErrorBoundary client:load>
+            <EtfStyleBox client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Tail Risk (CF VaR)</p>
+          <AppErrorBoundary client:load>
+            <EtfTailRisk client:visible />
+          </AppErrorBoundary>
+        </div>
+        <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
+          <p class="section-label mb-2">Omega Surface</p>
+          <AppErrorBoundary client:load>
+            <EtfOmegaCurve client:visible />
           </AppErrorBoundary>
         </div>
         <div class="p-4 border" style="border-color: var(--border); background: var(--bg-card);">
