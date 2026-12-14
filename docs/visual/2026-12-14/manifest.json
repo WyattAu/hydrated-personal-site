@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "base": "https://wyattau.com",
+  "pages": [
+    {
+      "page": "/",
+      "file": "home.png",
+      "consoleErrors": []
+    },
+    {
+      "page": "/world",
+      "file": "world.png",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ]
+    },
+    {
+      "page": "/explorer",
+      "file": "explorer.png",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ]
+    },
+    {
+      "page": "/uses",
+      "file": "uses.png",
+      "consoleErrors": []
+    },
+    {
+      "page": "/photography",
+      "file": "photography.png",
+      "consoleErrors": []
+    },
+    {
+      "page": "/dossier",
+      "file": "dossier.png",
+      "consoleErrors": []
+    },
+    {
+      "page": "/docs",
+      "file": "docs.png",
+      "consoleErrors": []
+    },
+    {
+      "page": "/fast",
+      "file": "fast.png",
+      "consoleErrors": []
+    }
+  ]
+}
