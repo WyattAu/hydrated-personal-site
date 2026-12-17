@@ -178,6 +178,8 @@ export function quant_backtest(closes: Float64Array | number[], strategy: string
  */
 export function quant_black_litterman(returns: Float64Array | number[], n_assets: number, n_periods: number, views: Float64Array | number[], picking: Float64Array | number[], n_views: number, risk_free: number, tau: number): string;
 
+export function quant_brinson(portfolio_weights: Float64Array | number[], benchmark_weights: Float64Array | number[], portfolio_returns: Float64Array | number[], benchmark_returns: Float64Array | number[]): string;
+
 /**
  * Engle-Granger cointegration test for two price series.
  * Returns JSON: { hedge_ratio, intercept, adf_statistic, half_life, is_cointegrated, z_score }
@@ -194,6 +196,11 @@ export function quant_component_var(returns: Float64Array | number[], n_assets: 
  * Returns JSON: { hhi, normalised_hhi, effective_n, entropy, max_entropy, top5, top10, gini, classification }
  */
 export function quant_concentration(weights: Float64Array | number[]): string;
+
+/**
+ * z, z_cf, var }
+ */
+export function quant_cornish_fisher_var(returns: Float64Array | number[], confidence: number): string;
 
 /**
  * Correlation matrix from a returns matrix (N assets x T periods, row-major).
@@ -249,7 +256,7 @@ export function quant_greeks(spot_min: number, spot_max: number, num_points: num
 /**
  * Holdings overlap analysis (Jaccard index).
  */
-export function quant_holdings_overlap(a: string, b: string): string;
+export function quant_holdings_overlap(a_json: string, b_json: string): string;
 
 /**
  * Hierarchical Risk Parity allocation.
@@ -272,11 +279,18 @@ export function quant_kelly(returns: Float64Array | number[]): string;
  */
 export function quant_liquidity(highs: Float64Array | number[], lows: Float64Array | number[], closes: Float64Array | number[], volumes: Float64Array | number[]): string;
 
+export function quant_momentum(closes: Float64Array | number[], benchmark_closes: Float64Array | number[], n_days: number): string;
+
 /**
  * Monte Carlo GBM simulation from historical close prices.
  * Returns JSON: { drift, volatility, s0, p5, p25, p50, p75, p95 }
  */
 export function quant_montecarlo(closes: Float64Array | number[], periods_per_year: number, horizon_days: number, num_paths: number): string;
+
+/**
+ * { thresholds: [...], omega: [...] }
+ */
+export function quant_omega_surface(returns: Float64Array | number[], points: number): string;
 
 /**
  * Pairs trading signal from two cointegrated price series.
@@ -324,6 +338,11 @@ export function quant_seed(s0: number, s1: number): void;
  * Historical stress test on a portfolio.
  */
 export function quant_stress_test(symbols_json: string, weights: Float64Array | number[]): string;
+
+/**
+ * Returns JSON: { cells: [{size, value}], bounds: {smb, hml} }
+ */
+export function quant_style_box(loadings_json: string): string;
 
 /**
  * Fit SVI volatility surface from option quotes.
@@ -510,9 +529,11 @@ export interface InitOutput {
     readonly nbodysimulation_step: (a: number) => void;
     readonly quant_backtest: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => [number, number];
     readonly quant_black_litterman: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number];
+    readonly quant_brinson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number];
     readonly quant_cointegration: (a: number, b: number, c: number, d: number) => [number, number];
     readonly quant_component_var: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number];
     readonly quant_concentration: (a: number, b: number) => [number, number];
+    readonly quant_cornish_fisher_var: (a: number, b: number, c: number) => [number, number];
     readonly quant_correlation_matrix: (a: number, b: number, c: number, d: number) => [number, number];
     readonly quant_drawdown: (a: number, b: number, c: number) => [number, number];
     readonly quant_efficient_frontier: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number];
@@ -526,7 +547,9 @@ export interface InitOutput {
     readonly quant_implied_vol: (a: number, b: number, c: number, d: number, e: number, f: number) => number;
     readonly quant_kelly: (a: number, b: number) => [number, number];
     readonly quant_liquidity: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number];
+    readonly quant_momentum: (a: number, b: number, c: number, d: number, e: number) => [number, number];
     readonly quant_montecarlo: (a: number, b: number, c: number, d: number, e: number) => [number, number];
+    readonly quant_omega_surface: (a: number, b: number, c: number) => [number, number];
     readonly quant_pairs_signal: (a: number, b: number, c: number, d: number) => [number, number];
     readonly quant_portfolio_backtest: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number];
     readonly quant_portfolio_backtest_v2: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number];
@@ -536,6 +559,7 @@ export interface InitOutput {
     readonly quant_rolling_factor: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number];
     readonly quant_seed: (a: number, b: number) => void;
     readonly quant_stress_test: (a: number, b: number, c: number, d: number) => [number, number];
+    readonly quant_style_box: (a: number, b: number) => [number, number];
     readonly quant_svi_surface: (a: number, b: number, c: number) => [number, number];
     readonly quant_tail_dependence: (a: number, b: number, c: number, d: number) => [number, number];
     readonly quant_tail_matrix: (a: number, b: number, c: number, d: number) => [number, number];

@@ -197,8 +197,91 @@ pub fn quant_regime(returns: &[f64]) -> String {
 
 /// Holdings overlap analysis (Jaccard index).
 #[wasm_bindgen]
-pub fn quant_holdings_overlap(a: &str, b: &str) -> String {
-    plycompute::json::quant_holdings_overlap(a, b)
+pub fn quant_holdings_overlap(a_json: &str, b_json: &str) -> String {
+    use std::collections::BTreeMap;
+    let parse = |s: &str| -> BTreeMap<String, f64> { serde_json::from_str(s).unwrap_or_default() };
+    let a = parse(a_json);
+    let b = parse(b_json);
+    let ka: std::collections::BTreeSet<String> = a.keys().cloned().collect();
+    let kb: std::collections::BTreeSet<String> = b.keys().cloned().collect();
+    let j = analytics_kit::overlap::jaccard(&ka, &kb);
+    let w = analytics_kit::overlap::weighted_overlap(&a, &b);
+    let shared = a.keys().filter(|t| b.contains_key(*t)).count();
+    let union = a.keys().filter(|t| !b.contains_key(*t)).count() + b.len();
+    format!("{{\"jaccard\":{j},\"weighted_overlap\":{w},\"shared\":{shared},\"union\":{union}}}")
+}
+
+
+/// Returns JSON: { cells: [{size, value}], bounds: {smb, hml} }
+#[wasm_bindgen]
+pub fn quant_style_box(loadings_json: &str) -> String {
+    let loadings: Vec<(f64, f64)> = serde_json::from_str(loadings_json).unwrap_or_default();
+    let cells = analytics_kit::stylebox::style_cells(&loadings)
+        .unwrap_or_else(|_| Vec::new());
+    let mut smbs: Vec<f64> = loadings.iter().map(|l| l.0).collect();
+    let mut hmls: Vec<f64> = loadings.iter().map(|l| l.1).collect();
+    smbs.sort_by(|a, b| a.total_cmp(b));
+    hmls.sort_by(|a, b| a.total_cmp(b));
+    let n = loadings.len();
+    let out = serde_json::json!({
+        "cells": cells.iter().map(|(s, v)| serde_json::json!({"size": s, "value": v})).collect::<Vec<_>>(),
+        "smb_bounds": [smbs[n / 3], smbs[(2 * n) / 3]],
+        "hml_bounds": [hmls[n / 3], hmls[(2 * n) / 3]],
+    });
+    out.to_string()
+}
+
+/// z, z_cf, var }
+#[wasm_bindgen]
+pub fn quant_cornish_fisher_var(returns: &[f64], confidence: f64) -> String {
+    match analytics_kit::tail::cornish_fisher_var(returns, confidence) {
+        Ok(r) => serde_json::to_string(&r).unwrap_or_else(|_| "{}".into()),
+        Err(_) => "{}".into(),
+    }
+}
+
+/// { thresholds: [...], omega: [...] }
+#[wasm_bindgen]
+pub fn quant_omega_surface(returns: &[f64], points: usize) -> String {
+    let lo = returns.iter().cloned().fold(f64::INFINITY, f64::min);
+    let hi = returns.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+    let points = points.max(2);
+    let thresholds: Vec<f64> = (0..points)
+        .map(|i| lo + (hi - lo) * i as f64 / (points - 1) as f64)
+        .collect();
+    // analytics-kit main moved omega_surface to the omega module and
+    // returns (threshold, omega) pairs.
+    let pairs = analytics_kit::omega::omega_surface(returns, &thresholds);
+    serde_json::to_string(&serde_json::json!({
+        "thresholds": thresholds,
+        "omega": pairs.iter().map(|(_, o)| o).collect::<Vec<_>>(),
+    }))
+    .unwrap_or_else(|_| "{}".into())
+}
+
+#[wasm_bindgen]
+pub fn quant_brinson(
+    portfolio_weights: &[f64],
+    benchmark_weights: &[f64],
+    portfolio_returns: &[f64],
+    benchmark_returns: &[f64],
+) -> String {
+    match analytics_kit::attribution::brinson(
+        portfolio_weights,
+        benchmark_weights,
+        portfolio_returns,
+        benchmark_returns,
+    ) {
+        Ok(b) => serde_json::to_string(&b).unwrap_or_else(|_| "{}".into()),
+        Err(_) => "{\"error\":\"length mismatch\"}".into(),
+    }
+}
+
+#[wasm_bindgen]
+pub fn quant_momentum(closes: &[f64], benchmark_closes: &[f64], n_days: usize) -> String {
+    let rs = analytics_kit::momentum::relative_strength(closes, benchmark_closes, n_days);
+    serde_json::to_string(&serde_json::json!({ "momentum": rs }))
+        .unwrap_or_else(|_| "{}".into())
 }
 
 /// Pairs trading signal from two cointegrated price series.

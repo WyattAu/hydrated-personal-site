@@ -28,6 +28,7 @@ web-sys = { version = "0.3", features = [
 plycore = { git = "https://github.com/WyattAu/plychart", package = "plycore" }
 plychart = { git = "https://github.com/WyattAu/plychart", package = "plychart" }
 plycompute = { git = "https://github.com/WyattAu/plychart", package = "plycompute" }
+analytics-kit = { git = "https://github.com/WyattAu/analytics-kit", default-features = false, features = ["std", "json"] }
 
 [profile.release]
 opt-level = "s"

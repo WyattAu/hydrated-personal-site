@@ -1057,6 +1057,43 @@ export function quant_black_litterman(returns, n_assets, n_periods, views, picki
 }
 
 /**
+ * @param {Float64Array | number[]} portfolio_weights
+ * @param {Float64Array | number[]} benchmark_weights
+ * @param {Float64Array | number[]} portfolio_returns
+ * @param {Float64Array | number[]} benchmark_returns
+ * @returns {string}
+ */
+export function quant_brinson(portfolio_weights, benchmark_weights, portfolio_returns, benchmark_returns) {
+    let deferred5_0;
+    let deferred5_1;
+    try {
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3;
+        try {
+            ptr0 = passArrayF64ToWasm0(portfolio_weights, wasm.__wbindgen_malloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passArrayF64ToWasm0(benchmark_weights, wasm.__wbindgen_malloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passArrayF64ToWasm0(portfolio_returns, wasm.__wbindgen_malloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = passArrayF64ToWasm0(benchmark_returns, wasm.__wbindgen_malloc);
+            len3 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 8, 8); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 8, 8); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 8, 8); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 8, 8); }
+            throw e;
+        }
+        const ret = wasm.quant_brinson(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
+        deferred5_0 = ret[0];
+        deferred5_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
+    }
+}
+
+/**
  * Engle-Granger cointegration test for two price series.
  * Returns JSON: { hedge_ratio, intercept, adf_statistic, half_life, is_cointegrated, z_score }
  * @param {Float64Array | number[]} y
@@ -1141,6 +1178,28 @@ export function quant_concentration(weights) {
         return getStringFromWasm0(ret[0], ret[1]);
     } finally {
         wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+    }
+}
+
+/**
+ * z, z_cf, var }
+ * @param {Float64Array | number[]} returns
+ * @param {number} confidence
+ * @returns {string}
+ */
+export function quant_cornish_fisher_var(returns, confidence) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const val2 = +confidence;
+        const ptr0 = passArrayF64ToWasm0(returns, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.quant_cornish_fisher_var(ptr0, len0, val2);
+        deferred3_0 = ret[0];
+        deferred3_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
     }
 }
 
@@ -1384,19 +1443,19 @@ export function quant_greeks(spot_min, spot_max, num_points, strike, time_to_exp
 
 /**
  * Holdings overlap analysis (Jaccard index).
- * @param {string} a
- * @param {string} b
+ * @param {string} a_json
+ * @param {string} b_json
  * @returns {string}
  */
-export function quant_holdings_overlap(a, b) {
+export function quant_holdings_overlap(a_json, b_json) {
     let deferred3_0;
     let deferred3_1;
     try {
         let ptr0, len0, ptr1, len1;
         try {
-            ptr0 = passStringToWasm0(a, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            ptr0 = passStringToWasm0(a_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len0 = WASM_VECTOR_LEN;
-            ptr1 = passStringToWasm0(b, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            ptr1 = passStringToWasm0(b_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len1 = WASM_VECTOR_LEN;
         } catch (e) {
             if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
@@ -1511,6 +1570,37 @@ export function quant_liquidity(highs, lows, closes, volumes) {
 }
 
 /**
+ * @param {Float64Array | number[]} closes
+ * @param {Float64Array | number[]} benchmark_closes
+ * @param {number} n_days
+ * @returns {string}
+ */
+export function quant_momentum(closes, benchmark_closes, n_days) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        const val3 = +n_days;
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passArrayF64ToWasm0(closes, wasm.__wbindgen_malloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passArrayF64ToWasm0(benchmark_closes, wasm.__wbindgen_malloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 8, 8); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 8, 8); }
+            throw e;
+        }
+        const ret = wasm.quant_momentum(ptr0, len0, ptr1, len1, val3);
+        deferred4_0 = ret[0];
+        deferred4_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
  * Monte Carlo GBM simulation from historical close prices.
  * Returns JSON: { drift, volatility, s0, p5, p25, p50, p75, p95 }
  * @param {Float64Array | number[]} closes
@@ -1534,6 +1624,28 @@ export function quant_montecarlo(closes, periods_per_year, horizon_days, num_pat
         return getStringFromWasm0(ret[0], ret[1]);
     } finally {
         wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
+    }
+}
+
+/**
+ * { thresholds: [...], omega: [...] }
+ * @param {Float64Array | number[]} returns
+ * @param {number} points
+ * @returns {string}
+ */
+export function quant_omega_surface(returns, points) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const val2 = +points;
+        const ptr0 = passArrayF64ToWasm0(returns, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.quant_omega_surface(ptr0, len0, val2);
+        deferred3_0 = ret[0];
+        deferred3_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
     }
 }
 
@@ -1781,6 +1893,26 @@ export function quant_stress_test(symbols_json, weights) {
         return getStringFromWasm0(ret[0], ret[1]);
     } finally {
         wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+    }
+}
+
+/**
+ * Returns JSON: { cells: [{size, value}], bounds: {smb, hml} }
+ * @param {string} loadings_json
+ * @returns {string}
+ */
+export function quant_style_box(loadings_json) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const ptr0 = passStringToWasm0(loadings_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.quant_style_box(ptr0, len0);
+        deferred2_0 = ret[0];
+        deferred2_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
     }
 }
 
