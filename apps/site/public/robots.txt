@@ -1,17 +1,14 @@
 # Policy record (2026-11-06, updated 2026-11-25): AI crawlers are explicitly
-# welcome on this personal site — visibility in search indexes, AI answers,
+# welcome on this personal site. Visibility in search indexes, AI answers,
 # and training corpora is the intent.
 #
-# SERVED-FILE NOTE (2026-11-25): Cloudflare's "managed robots.txt" feature
-# is ON for this zone and currently REPLACES this file at the edge with its
-# own version: a Content-Signals preamble + ai-train=no + managed AI-bot
-# blocks, contradicting this policy. Per Cloudflare's current docs, the
-# managed feature (and the Content Signals text it injects) is toggled in
-# the dashboard: Security -> Settings, or the Overview section. Once off,
-# this file serves as written, including the site's own content signal
-# below (search=yes, ai-train=yes — matching the policy above).
-#
-# Sitemap and contact for AI answer engines: see /llms.txt.
+# SERVED-FILE RESOLVED (2026-12-19): Cloudflare's managed robots.txt (Bot
+# Preference Sync) was disabled via the API (zone bot_management: ai_training,
+# ai_search, ai_user all set to disabled; bot_preference_sync_enabled false).
+# This file now serves as written, including the content signal below.
+# Verified: the plain URL serves this file, and PerplexityBot, OAI-SearchBot,
+# GPTBot, ClaudeBot and Googlebot fetches all return 200 with no edge
+# blocking. Sitemap and contact for AI answer engines: see /llms.txt.
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
