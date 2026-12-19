@@ -2,13 +2,15 @@ name = "hydrated-worker"
 main = "src/index.ts"
 compatibility_date = "2024-01-01"
 compatibility_flags = ["nodejs_compat"]
+# The site forwards /api/beacon to hydrated-worker.wyatt-au.workers.dev;
+# keep the workers.dev subdomain enabled across deploys.
+workers_dev = true
+
 
 [vars]
 ENVIRONMENT = "production"
 
-# KV namespace for guestbook (configure after first deploy)
-# [[kv_namespaces]]
-# binding = "GUESTBOOK"
+# The site forwards /api/beacon to hydrated-worker.wyatt-au.workers.dev;
 
 [[kv_namespaces]]
 binding = "AURORA_HISTORY"

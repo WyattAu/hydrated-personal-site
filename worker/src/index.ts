@@ -1,12 +1,12 @@
 import {
   addDeprecationHeaders,
   addVersionHeaders,
+  handleArxivPapers,
   handleAurora,
   handleAuroraHistory,
   handleBinanceKlines,
   handleCoinGeckoGlobal,
   handleCryptoTicker,
-  handleCspReport,
   handleEarthquakes,
   handleEtfPrice,
   handleExchangeRates,
@@ -17,7 +17,6 @@ import {
   handleGuestbookGet,
   handleGuestbookPost,
   handleHackerNews,
-  handleArxivPapers,
   handleKpIndex,
   handleLlmBenchmarks,
   handleMempool,
@@ -38,8 +37,8 @@ import {
 } from './handlers';
 import { handleCryptoTickerSSE, handleMetricsSSE } from './handlers/sse';
 import { clearTraceId, log, setTraceId } from './logger';
-import { checkRateLimit } from './rate-limiter';
 import { checkAlerts, metrics, recordResponseTime } from './metrics';
+import { checkRateLimit } from './rate-limiter';
 import { error, json } from './security';
 import type { Env } from './types';
 
@@ -56,6 +55,7 @@ export default {
     );
   },
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: route dispatch god-function, refactor tracked separately
   async fetch(request: Request, env: Env): Promise<Response> {
     const start = Date.now();
     metrics.requests++;
@@ -154,18 +154,34 @@ export default {
         } else if (request.method !== 'POST') {
           response = error('Method not allowed', 405);
         } else {
-          let body: { kind?: string; message?: string; path?: string } = {};
+          let body: {
+            kind?: string;
+            message?: string;
+            path?: string;
+            lcp?: number;
+            cls?: number;
+          } = {};
           try {
             body = await request.json();
           } catch {}
-          log('warn', 'client-error', {
-            kind: String(body.kind ?? 'unknown').slice(0, 32),
-            message: String(body.message ?? '').slice(0, 200),
-            path: String(body.path ?? '').slice(0, 120),
-          });
+          if (body.kind === 'vitals') {
+            // MEAS-03: first-party web vitals (10% of page views). LCP in
+            // ms, CLS unitless — logged with values so Observability
+            // retains the measurements, not just the beacon kind.
+            log('warn', 'client-vitals', {
+              lcp: Number(body.lcp ?? 0),
+              cls: Number(body.cls ?? 0),
+              path: String(body.path ?? '').slice(0, 120),
+            });
+          } else {
+            log('warn', 'client-error', {
+              kind: String(body.kind ?? 'unknown').slice(0, 32),
+              message: String(body.message ?? '').slice(0, 200),
+              path: String(body.path ?? '').slice(0, 120),
+            });
+          }
           response = new Response(null, { status: 204 });
         }
-        response = await handleCspReport(request);
       } else if (routePath === '/api/guestbook') {
         const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
         if (request.method === 'GET') {
