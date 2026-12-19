@@ -45,3 +45,17 @@
 
 # Interactive
 - [Concentration Explorer](https://wyattau.com/explorer): live sector-concentration explorer over the 89-fund dataset — HHI, effective sectors, side-by-side fund comparison, computed client-side.
+
+# Study notes (Wyatt's Notes)
+- [Qualifications hub](https://qualifications.wyattau.com/): Scottish Highers, GCSE, CBSE, and Irish Leaving Cert revision notes with flashcards and practice questions.
+- [Highers](https://highers.wyattau.com/): Scottish Highers Mathematics and other SQA Higher subjects, with worked examples and diagnostics.
+- [GCSE](https://gcse.wyattau.com/): GCSE subject notes including biology specification notes and maths question banks.
+- [A Level](https://alevel.wyattau.com/): A Level revision notes across sciences and mathematics.
+- [AP](https://ap.wyattau.com/): Advanced Placement notes for English language, biology, and more.
+- [Leaving Cert](https://leaving-cert.wyattau.com/): Irish Leaving Certificate physics and chemistry notes aligned to the syllabus.
+- [CBSE](https://cbse.wyattau.com/): CBSE class 12 notes and physics flashcards.
+- [Mathematics](https://mathematics.wyattau.com/): university-level mathematics notes, including linear algebra, topology, and probability at research level.
+- [Physics](https://physics.wyattau.com/): physics notes from foundations to advanced topics.
+- [Chemistry](https://chemistry.wyattau.com/): chemistry notes across the curriculum.
+- [Finance](https://finance.wyattau.com/): finance and markets study notes.
+- [Elixir](https://elixir.wyattau.com/): Elixir programming study notes.
