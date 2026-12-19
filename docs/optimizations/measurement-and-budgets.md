@@ -12,7 +12,16 @@ budgets; run weekly (the monthly full-gate exists — this fits it).
 Evidence: (= BUILD-07) assert every page's transferred weight stays
 under budget; fails the build on regression.
 
-## MEAS-03 · RUM via the beacon · MED/M
+## MEAS-03 · RUM via the beacon · MED/M — RESOLVED-BY-FIX (2026-12-19)
+
+- Collection bug found and fixed: the worker's /api/beacon handler dropped
+  lcp/cls from vitals beacons (logged only kind/message/path, then re-read
+  the consumed body). Fix deployed + verified live; historical beacons
+  unrecoverable. First real RUM review mid-Jan 2026 once ~2-3 weeks of
+  valued samples exist. Query: POST /accounts/{acct}/workers/observability/
+  telemetry/query, view=events, filter $metadata.message includes
+  client-vitals.
+
 Evidence: the error beacon exists; extend it with optional
 web-vitals (LCP/CLS/INP) posted once per page view — real-user data
 from willing visitors, no third party. Careful: rate-limit + sample.
