@@ -5,6 +5,7 @@ export default function ContactForm() {
   const [name, setName] = createSignal('');
   const [email, setEmail] = createSignal('');
   const [message, setMessage] = createSignal('');
+  const [website, setWebsite] = createSignal('');
   const [loading, setLoading] = createSignal(false);
 
   function validateEmail(value: string): boolean {
@@ -32,16 +33,23 @@ export default function ContactForm() {
     setLoading(true);
 
     try {
-      const mailtoUrl = `mailto:wyatt_au@protonmail.com?subject=Contact%20from%20${encodeURIComponent(name().trim())}&body=${encodeURIComponent(message().trim())}%0A%0A---%0AFrom: ${encodeURIComponent(name().trim())} (${encodeURIComponent(email().trim())})`;
-
-      window.location.href = mailtoUrl;
-
-      toast.success('Opening your email client...');
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name().trim(),
+          email: email().trim(),
+          message: message().trim(),
+          website: website(),
+        }),
+      });
+      if (!res.ok) throw new Error(`send failed: ${res.status}`);
+      toast.success('Message sent. Reply will come from wyatt@wyattau.com.');
       setName('');
       setEmail('');
       setMessage('');
     } catch {
-      toast.error('Could not open email client. Please copy the address manually.');
+      toast.error('Send failed. Email wyatt@wyattau.com directly.');
     } finally {
       setLoading(false);
     }
@@ -49,6 +57,15 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} class="space-y-4">
+      <input
+        type="text"
+        name="website"
+        value={website()}
+        onInput={(e) => setWebsite(e.currentTarget.value)}
+        tabindex={-1}
+        autocomplete="off"
+        class="absolute h-0 w-0 opacity-0"
+      />
       <div>
         <label
           for="contact-name"

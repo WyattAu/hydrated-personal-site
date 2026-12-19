@@ -130,6 +130,7 @@ interface KVLike {
   delete(key: string): Promise<void>;
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy route god-function, refactor tracked as HYD-scale work
 export const GET: APIRoute = async (ctx) => {
   const startTime = Date.now();
   const { url } = ctx;
@@ -145,27 +146,27 @@ export const GET: APIRoute = async (ctx) => {
 
   if (path === 'crypto-ticker') {
     return withEdgeCache(url, async () => {
-    const c = getCached('ct');
-    if (c) return J(c);
-    // Multi-tier: OKX → Bybit → stale cache. Binance and CoinGecko are
-    // geo-blocked (403) from Cloudflare edge egress.
-    const result = await fetchCryptoTickers();
-    if (result) {
-      const data = result.tickers.map((t) => ({
-        symbol: t.symbol,
-        lastPrice: t.price.toString(),
-        price: t.price,
-        priceChange: t.change.toString(),
-        priceChangePercent: t.changePct.toFixed(2),
-        volume: t.volume.toString(),
-        quoteVolume: '0',
-        highPrice: '0',
-        lowPrice: '0',
-      }));
-      setCache('ct', data, 10000);
-      return J(data, 200, origin, 'public, max-age=10, s-maxage=15, stale-while-revalidate=30');
-    }
-    return J(getCached('ct') || { error: 'unavailable' });
+      const c = getCached('ct');
+      if (c) return J(c);
+      // Multi-tier: OKX → Bybit → stale cache. Binance and CoinGecko are
+      // geo-blocked (403) from Cloudflare edge egress.
+      const result = await fetchCryptoTickers();
+      if (result) {
+        const data = result.tickers.map((t) => ({
+          symbol: t.symbol,
+          lastPrice: t.price.toString(),
+          price: t.price,
+          priceChange: t.change.toString(),
+          priceChangePercent: t.changePct.toFixed(2),
+          volume: t.volume.toString(),
+          quoteVolume: '0',
+          highPrice: '0',
+          lowPrice: '0',
+        }));
+        setCache('ct', data, 10000);
+        return J(data, 200, origin, 'public, max-age=10, s-maxage=15, stale-while-revalidate=30');
+      }
+      return J(getCached('ct') || { error: 'unavailable' });
     });
   }
   if (path === 'fear-greed') {
@@ -267,86 +268,103 @@ export const GET: APIRoute = async (ctx) => {
 
   if (path === 'kp-index') {
     return withEdgeCache(url, async () => {
-    const c = getCached('kp');
-    if (c) return J(c);
-    const d = await safeFetch(
-      'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json',
-      'kp',
-    );
-    if (d) {
-      const validated = validateOrPass(v.array(KpIndexSchema), d, 'kp-index');
-      setCache('kp', validated, 600000);
-      return J(validated, 200, origin, 'public, max-age=300, s-maxage=600, stale-while-revalidate=3600');
-    }
-    return J(getCached('kp') || { error: 'unavailable' });
+      const c = getCached('kp');
+      if (c) return J(c);
+      const d = await safeFetch(
+        'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json',
+        'kp',
+      );
+      if (d) {
+        const validated = validateOrPass(v.array(KpIndexSchema), d, 'kp-index');
+        setCache('kp', validated, 600000);
+        return J(
+          validated,
+          200,
+          origin,
+          'public, max-age=300, s-maxage=600, stale-while-revalidate=3600',
+        );
+      }
+      return J(getCached('kp') || { error: 'unavailable' });
     });
   }
   if (path === 'xrays') {
     // GOES primary X-ray flux (1-day, 1-min cadence) — proxied so the
     // client never hits NOAA directly (edge-cached, theme-safe CORS).
     return withEdgeCache(url, async () => {
-    const c = getCached('xrays');
-    if (c) return J(c);
-    // Harden: NOAA intermittently serves non-JSON (HTML errors) or
-    // object payloads — any throw here used to escape as a 500.
-    try {
-      const res = await fetch('https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json', {
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) return J(getCached('xrays') || { error: 'unavailable' }, 200, origin);
-      const raw = (await res.json()) as Array<{ energy?: string; time_tag?: string; flux?: number }>;
-      const d = (Array.isArray(raw) ? raw : [])
-        .filter((p) => p.energy === '0.1-0.8nm')
-        .map((p) => ({ time_tag: p.time_tag, flux: p.flux }));
-      setCache('xrays', d, 300000);
-      return J(d, 200, origin, 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
-    } catch (e) {
-      return J(getCached('xrays') || { error: 'unavailable' }, 200, origin);
-    }
+      const c = getCached('xrays');
+      if (c) return J(c);
+      // Harden: NOAA intermittently serves non-JSON (HTML errors) or
+      // object payloads — any throw here used to escape as a 500.
+      try {
+        const res = await fetch(
+          'https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json',
+          {
+            signal: AbortSignal.timeout(8000),
+          },
+        );
+        if (!res.ok) return J(getCached('xrays') || { error: 'unavailable' }, 200, origin);
+        const raw = (await res.json()) as Array<{
+          energy?: string;
+          time_tag?: string;
+          flux?: number;
+        }>;
+        const d = (Array.isArray(raw) ? raw : [])
+          .filter((p) => p.energy === '0.1-0.8nm')
+          .map((p) => ({ time_tag: p.time_tag, flux: p.flux }));
+        setCache('xrays', d, 300000);
+        return J(d, 200, origin, 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+      } catch {
+        return J(getCached('xrays') || { error: 'unavailable' }, 200, origin);
+      }
     });
   }
   if (path === 'swpc-forecast') {
     // NOAA 3-day forecast text product (updated ~daily) — proxied text.
     return withEdgeCache(url, async () => {
-    const c = getCached('swfc');
-    if (c) return J(c);
-    try {
-      const res = await fetch('https://services.swpc.noaa.gov/text/3-day-forecast.txt', {
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) return J(getCached('swfc') || { error: 'unavailable' }, 200, origin);
-      const text = await res.text();
-      const out = { text, fetchedAt: new Date().toISOString() };
-      setCache('swfc', out, 1800000);
-      return J(out, 200, origin, 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400');
-    } catch (e) {
-      return J(getCached('swfc') || { error: 'unavailable' }, 200, origin);
-    }
+      const c = getCached('swfc');
+      if (c) return J(c);
+      try {
+        const res = await fetch('https://services.swpc.noaa.gov/text/3-day-forecast.txt', {
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) return J(getCached('swfc') || { error: 'unavailable' }, 200, origin);
+        const text = await res.text();
+        const out = { text, fetchedAt: new Date().toISOString() };
+        setCache('swfc', out, 1800000);
+        return J(
+          out,
+          200,
+          origin,
+          'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400',
+        );
+      } catch {
+        return J(getCached('swfc') || { error: 'unavailable' }, 200, origin);
+      }
     });
   }
   if (path === 'kp-1m') {
     return withEdgeCache(url, async () => {
-    // 1-minute planetary Kp (NOAA's only remaining high-cadence geomagnetic
-    // feed after the solar-wind plasma/mag family retirement). Payload is
-    // bounded server-side: current reading + last 24h at 5-min resolution.
-    const c = getCached('kp1m');
-    if (c) return J(c);
-    const d = await safeFetch(
-      'https://services.swpc.noaa.gov/json/planetary_k_index_1m.json',
-      'kp1m',
-    );
-    if (d) {
-      const validated = validateOrPass(v.array(Kp1mSchema), d, 'kp-1m');
-      const rows = Array.isArray(validated) ? validated : [];
-      const series = rows
-        .filter((_r, i) => i % 5 === 0)
-        .slice(-288)
-        .map((r) => ({ t: r.time_tag, kp: r.estimated_kp, idx: r.kp_index }));
-      const out = { current: rows[rows.length - 1] ?? null, series };
-      setCache('kp1m', out, 120000);
-      return J(out, 200, origin, 'public, max-age=60, s-maxage=120, stale-while-revalidate=600');
-    }
-    return J(getCached('kp1m') || { error: 'unavailable' });
+      // 1-minute planetary Kp (NOAA's only remaining high-cadence geomagnetic
+      // feed after the solar-wind plasma/mag family retirement). Payload is
+      // bounded server-side: current reading + last 24h at 5-min resolution.
+      const c = getCached('kp1m');
+      if (c) return J(c);
+      const d = await safeFetch(
+        'https://services.swpc.noaa.gov/json/planetary_k_index_1m.json',
+        'kp1m',
+      );
+      if (d) {
+        const validated = validateOrPass(v.array(Kp1mSchema), d, 'kp-1m');
+        const rows = Array.isArray(validated) ? validated : [];
+        const series = rows
+          .filter((_r, i) => i % 5 === 0)
+          .slice(-288)
+          .map((r) => ({ t: r.time_tag, kp: r.estimated_kp, idx: r.kp_index }));
+        const out = { current: rows[rows.length - 1] ?? null, series };
+        setCache('kp1m', out, 120000);
+        return J(out, 200, origin, 'public, max-age=60, s-maxage=120, stale-while-revalidate=600');
+      }
+      return J(getCached('kp1m') || { error: 'unavailable' });
     });
   }
   if (path === 'space-launches') {
@@ -512,25 +530,30 @@ export const GET: APIRoute = async (ctx) => {
 
   if (path === 'stock-chart') {
     return withEdgeCache(url, async () => {
-    const sym = url.searchParams.get('symbol');
-    const rng = url.searchParams.get('range') || '1d';
-    const iv = url.searchParams.get('interval') || '5m';
-    if (!sym) return E('symbol required');
-    const ck = `st:${sym}:${rng}:${iv}`;
-    const c = getCached(ck);
-    if (c) return J(c);
-    try {
-      const chartRes = await fetch(
-        `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${rng}&interval=${iv}`,
-        { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(8000) },
-      );
-      if (!chartRes.ok) throw new Error(`Yahoo ${chartRes.status}`);
-      const d = await chartRes.json();
-      setCache(ck, d, 300000);
-      return J(d, 200, origin, 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400');
-    } catch {
-      return J(getCached(ck) || { error: 'unavailable' });
-    }
+      const sym = url.searchParams.get('symbol');
+      const rng = url.searchParams.get('range') || '1d';
+      const iv = url.searchParams.get('interval') || '5m';
+      if (!sym) return E('symbol required');
+      const ck = `st:${sym}:${rng}:${iv}`;
+      const c = getCached(ck);
+      if (c) return J(c);
+      try {
+        const chartRes = await fetch(
+          `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${rng}&interval=${iv}`,
+          { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(8000) },
+        );
+        if (!chartRes.ok) throw new Error(`Yahoo ${chartRes.status}`);
+        const d = await chartRes.json();
+        setCache(ck, d, 300000);
+        return J(
+          d,
+          200,
+          origin,
+          'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400',
+        );
+      } catch {
+        return J(getCached(ck) || { error: 'unavailable' });
+      }
     });
   }
 
@@ -730,11 +753,13 @@ export const GET: APIRoute = async (ctx) => {
             return val;
           }),
         );
-        const valid = entries.filter(Boolean).sort((a: any, b: any) => {
-          const da = new Date(a.created_at || 0).getTime();
-          const db = new Date(b.created_at || 0).getTime();
-          return db - da;
-        });
+        const valid = entries
+          .filter((entry): entry is { created_at?: string } => Boolean(entry))
+          .sort((a: { created_at?: string }, b: { created_at?: string }) => {
+            const da = new Date(a.created_at || 0).getTime();
+            const db = new Date(b.created_at || 0).getTime();
+            return db - da;
+          });
         const total = valid.length;
         const paged = valid.slice(offset, offset + limit);
         const result = { entries: paged, total, has_more: offset + limit < total };
@@ -816,12 +841,13 @@ export const GET: APIRoute = async (ctx) => {
   return E('Not found', 404, origin);
 };
 
-export const POST: APIRoute = async ({ request }) => {
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: legacy route god-function, refactor tracked as HYD-scale work
+export const POST: APIRoute = async ({ request, locals }) => {
   const startTime = Date.now();
   const path = request.url.replace(/^.*\/api\//, '');
   if (path === 'beacon') {
     // client crash telemetry: forward to the worker (it owns beacon storage)
-    const upstream = `https://hydrated-worker.wyatt-au.workers.dev/api/beacon`;
+    const upstream = 'https://hydrated-worker.wyatt-au.workers.dev/api/beacon';
     const res = await fetch(upstream, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -849,9 +875,83 @@ export const POST: APIRoute = async ({ request }) => {
     };
     return J({ success: true, entry }, 201);
   }
+  if (path === 'contact') {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (!rlchk(ip, 3, 600000)) return E('Rate limit exceeded', 429);
+    let body: { name?: string; email?: string; message?: string; website?: string };
+    try {
+      body = (await request.json()) as {
+        name?: string;
+        email?: string;
+        message?: string;
+        website?: string;
+      };
+    } catch {
+      return E('Invalid JSON');
+    }
+    if (body.website) return J({ success: true });
+    if (!body.name || !body.email || !body.message) return E('name, email and message required');
+    if (body.name.length > 100 || body.email.length > 200 || body.message.length > 2000) {
+      return E('Input too long');
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) return E('Invalid email');
+    const brevoKey = (locals as { runtime?: { env?: Record<string, unknown> } } | undefined)
+      ?.runtime?.env?.BREVO_API_KEY as string | undefined;
+    if (!brevoKey) {
+      auditLog('POST', 'contact', 503, Date.now() - startTime);
+      return E('Email service unavailable', 503);
+    }
+    const result = await sendContactEmail(
+      { name: body.name, email: body.email.trim(), message: body.message },
+      brevoKey,
+    );
+    auditLog('POST', 'contact', result.ok ? 200 : 502, Date.now() - startTime);
+    if (!result.ok) return E('Email send failed, please try again later', 502);
+    return J({ success: true, messageId: result.messageId });
+  }
   auditLog('POST', path, 404, Date.now() - startTime);
   return E('Not found', 404);
 };
+
+/**
+ * POST /api/contact: send the contact form as email via Brevo. Sender is the
+ * domain-verified wyatt@wyattau.com; replyTo is the visitor so replies thread.
+ * Guarded like the guestbook: per-IP rate limit, honeypot ("website"), length
+ * caps, and sanitisation. Key lives in the Pages project secret BREVO_API_KEY.
+ */
+async function sendContactEmail(
+  body: { name: string; email: string; message: string },
+  brevoKey: string,
+): Promise<{ ok: boolean; status: number; messageId?: string }> {
+  const name = san(body.name);
+  const email = san(body.email);
+  const message = san(body.message);
+  const subject = `Contact from ${name.replace(/[\r\n]+/g, ' ')}`.slice(0, 120);
+  const payload = {
+    sender: { name: 'wyattau.com contact form', email: 'wyatt@wyattau.com' },
+    to: [{ email: 'wyatt@wyattau.com' }],
+    replyTo: { email, name },
+    subject,
+    textContent: `From: ${name} <${email}>\n\n${message}\n\n---\nSent from wyattau.com contact form`,
+    tags: ['contact-form'],
+  };
+  try {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': brevoKey,
+        'content-type': 'application/json',
+        accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) return { ok: false, status: res.status };
+    const data = (await res.json().catch(() => ({}))) as { messageId?: string };
+    return { ok: true, status: res.status, messageId: data.messageId };
+  } catch {
+    return { ok: false, status: 0 };
+  }
+}
 
 function auditLog(_method: string, _path: string, _status: number, _durationMs: number) {
   if (typeof console !== 'undefined') {
@@ -864,10 +964,7 @@ function auditLog(_method: string, _path: string, _status: number, _durationMs: 
  * API directly. Cache key is origin-less (shared across all visitors).
  * Only responses carrying s-maxage are stored.
  */
-async function withEdgeCache(
-  key: URL,
-  compute: () => Promise<Response>,
-): Promise<Response> {
+async function withEdgeCache(key: URL, compute: () => Promise<Response>): Promise<Response> {
   const ckey = new Request(key.toString(), { method: 'GET' });
   try {
     const hit = await edgeCache().match(ckey);
