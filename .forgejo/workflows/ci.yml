@@ -88,7 +88,7 @@ jobs:
         run: bunx vitest run --no-coverage --reporter=junit --outputFile=reports/junit.xml --pool=forks
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: test-results
           path: reports/
@@ -163,7 +163,7 @@ jobs:
       - name: WASM size gate (650KB ceiling)
         run: test "$(stat -c%s packages/widgets/pkg/hydrated_widgets_bg.wasm)" -le 650000
       - name: Upload WASM artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: wasm-dist
           path: apps/site/public/wasm/
@@ -190,7 +190,7 @@ jobs:
           test -d apps/site/dist
           test -f apps/site/dist/index.html
       - name: Cache site build
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: apps/site/dist
           key: site-${{ hashFiles('apps/site/src/**') }}-${{ github.sha }}
@@ -209,7 +209,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Download WASM dist
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: wasm-dist
           path: apps/site/public/wasm
@@ -219,7 +219,7 @@ jobs:
         run: bunx playwright test
       - name: Upload Playwright report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: playwright-report
           path: playwright-report/
@@ -243,7 +243,7 @@ jobs:
         run: bunx --yes @lhci/cli@0.15.x autorun --config=lighthouserc.json
       - name: Upload Lighthouse report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: lighthouse-report
           path: lighthouse-reports/
